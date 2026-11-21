@@ -7,7 +7,7 @@
 </head><body>
 <div id="faixa-demo" style="position:sticky;top:0;z-index:60;background:#1A1A1A;color:#F5F0E8;font:500 13px/1.4 Inter,system-ui,sans-serif;padding:8px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center">
 <span>Versão de demonstração — conteúdos de exemplo. O que você aprovar aqui fica só neste aparelho.</span>
-<button type="button" onclick="try{localStorage.removeItem('medora-demo')}catch(e){};location.reload()" style="font:inherit;background:transparent;color:#C9A84C;border:1px solid #C9A84C;border-radius:6px;padding:3px 10px;cursor:pointer">Recomeçar</button>
+<button type="button" onclick="try{localStorage.removeItem('medora-demo');localStorage.removeItem('medora-demo-v2')}catch(e){};location.reload()" style="font:inherit;background:transparent;color:#C9A84C;border:1px solid #C9A84C;border-radius:6px;padding:3px 10px;cursor:pointer">Recomeçar</button>
 </div>
 <title>MEDORA OS</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -100,7 +100,7 @@ main {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 6;
   background: var(--branco);
   border-top: 1px solid var(--fio);
-  display: grid; grid-template-columns: repeat(5, 1fr);
+  display: grid; grid-template-columns: repeat(6, 1fr);
   padding-bottom: env(safe-area-inset-bottom, 0px);
   padding-left: env(safe-area-inset-left, 0px);
   padding-right: env(safe-area-inset-right, 0px);
@@ -264,6 +264,32 @@ button.bloco:hover { border-color: var(--dourado); }
 .previa .pontos { position: absolute; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; gap: 4px; }
 .previa .pontos i { width: 5px; height: 5px; border-radius: 50%; background: var(--fio); }
 .previa .pontos i:first-child { background: var(--dourado); }
+.previa video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: var(--creme); }
+.versoes { display: flex; gap: 6px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+.versoes button { font: inherit; font-size: 13px; font-weight: 500; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--fio); background: var(--branco); color: var(--texto-2); cursor: pointer; min-height: 32px; }
+.versoes button[aria-pressed="true"] { border-color: var(--dourado); background: var(--dourado-claro); color: var(--carvao); }
+.versao-gancho { font-size: 13px; color: var(--texto-2); text-align: center; margin: 8px auto 0; max-width: 220px; line-height: 1.4; }
+.versao-gancho b { color: var(--dourado-escuro); font-weight: 600; }
+/* ---------- Equipe ---------- */
+.esteira { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.etapa { background: var(--branco); border: 1px solid var(--fio); border-radius: var(--raio-p); padding: 10px 8px; text-align: center; }
+.etapa b { display: block; font-family: var(--f-titulo); font-size: 26px; font-weight: 500; line-height: 1.1; }
+.etapa span { font-size: 12px; color: var(--texto-3); }
+.etapa.ativa { border-color: var(--dourado); background: linear-gradient(180deg, var(--dourado-claro), var(--branco) 80%); }
+@media (max-width: 560px) { .esteira { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.head-card { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; align-items: start; border-color: var(--dourado); }
+.avatar { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--dourado-claro); color: var(--dourado-escuro); font-family: var(--f-titulo); font-size: 18px; font-weight: 600; border: 1px solid var(--dourado); flex: none; }
+.time { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.membro { display: flex; flex-direction: column; gap: 10px; }
+.membro-topo { display: flex; gap: 12px; align-items: center; }
+.membro-topo .avatar { width: 40px; height: 40px; font-size: 15px; }
+.membro h3 { font-size: 17px; }
+.missao { font-size: 14px; color: var(--texto-2); margin: 0; }
+.agora { font-size: 14px; background: var(--creme); border-radius: var(--raio-p); padding: 8px 10px; margin: 0; }
+.agora .ponto { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--dourado); margin-right: 6px; vertical-align: middle; }
+.agora.parado .ponto { background: var(--fio); }
+.entregas { margin: 4px 0 0; padding-left: 18px; font-size: 13px; color: var(--texto-2); }
+.limite { font-size: 12px; color: var(--texto-3); margin: 0; }
 .previa-nota { font-size: 12px; color: var(--texto-3); text-align: center; margin-top: 8px; }
 .peca-corpo { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .peca-topo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -445,435 +471,79 @@ details.dobra .dobra-corpo { padding: 8px 0 4px; display: flex; flex-direction: 
 
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script>window.MEDORA_DEMO = [
+<script>window.MEDORA_DEMO = [{"id":"analgesico-dor-cabeca","conformidade":{"itens":[{"ok":true,"texto":"Critérios citados conferem com a ICHD-3 (≥15 dias/mês, uso regular há mais de 3 meses)"},{"ok":true,"texto":"Orienta procurar avaliação e não alterar medicação por conta própria"},{"ok":true,"texto":"Sem alarmismo nem promessa de cura"},{"ok":true,"texto":"Gancho provoca reflexão sem acusar o público"}],"status":"ok"},"cta":"Envie para alguém que vive com uma cartela de analgésico na bolsa.","data_prevista":"2026-11-28","duracao_seg":35,"exemplo":true,"fontes":[{"nome":"International Classification of Headache Disorders, 3ª edição (ICHD-3) — 8.2 Medication-overuse headache","url":"https://ichd-3.org/8-headache-attributed-to-a-substance-or-its-withdrawal/8-2-medication-overuse-headache-moh/"}],"formato":"reels","gancho":"Você toma remédio para dor de cabeça quase todo dia? Isso pode estar alimentando a própria dor.","historico":[{"acao":"Preparada pelo sistema","em":"2026-11-15T15:00:00-03:00","nota":"","por":null,"versao":1},{"acao":"Vídeo editado pelo sistema (2 versões de gancho)","em":"2026-11-21T17:00:00-03:00","nota":"Vídeo de teste com voz sintética, só para testar o fluxo.","por":null,"versao":1}],"legenda":"Dor de cabeça frequente é muito comum, e o reflexo de tomar um analgésico também.\n\nO que pouca gente sabe: o uso muito frequente de remédios para dor pode manter a dor de cabeça. A classificação internacional das cefaleias reconhece esse quadro.\n\nDor frequente merece avaliação, não só alívio.\n\nConteúdo educativo. Não suspenda nem altere medicamentos sem orientação médica.\n\nDra. Jaqueline Galiza · Médica · CRM-SC [número]","legenda_tela":"Você toma analgésico *quase todo dia*?","objetivo":"Alcance com não seguidores e salvamentos","pilar":"Educação em saúde","publico":"Adultos que convivem com dor de cabeça frequente","roteiro":["Gancho: “Você toma remédio para dor de cabeça quase todo dia? Isso pode estar alimentando a própria dor.”","Existe um quadro chamado cefaleia por uso excessivo de medicamentos: a dor de cabeça fica mais frequente justamente por causa do uso repetido de analgésicos.","Pela classificação internacional, ele é considerado quando a dor aparece em 15 dias ou mais por mês e o remédio é usado com frequência há mais de três meses.","Isso não quer dizer que o remédio é o vilão. Quer dizer que dor frequente merece investigação, e não só alívio.","Fechamento: “Se você se reconhece aqui, procure uma avaliação médica. Não suspenda nem troque remédios por conta própria.”"],"serie":"Dor sem mito","status":"aguardando","titulo":"Quando o remédio para dor de cabeça mantém a dor","versao":1,"videos":[{"rotulo":"v1","gancho":"Você toma remédio para dor de cabeça quase todo dia?","url":"videos/analgesico-dor-cabeca_v1.mp4","capa":"videos/analgesico-dor-cabeca_v1_capa.jpg","duracao_seg":35},{"rotulo":"v2","gancho":"Dor de cabeça quase todo dia? O próprio remédio pode estar mantendo essa dor.","url":"videos/analgesico-dor-cabeca_v2.mp4","capa":"videos/analgesico-dor-cabeca_v1_capa.jpg","duracao_seg":37}]},{"id":"apresentacao","conformidade":{"itens":[{"ok":true,"texto":"Sem menção a especialidade ou RQE"},{"ok":true,"texto":"Sem promessas ou comparação com colegas"},{"ok":true,"texto":"Sem pacientes, prontuários ou telas no vídeo"},{"ok":false,"texto":"Número do CRM-SC ainda não preenchido na legenda — obrigatório antes de publicar"}],"status":"alerta"},"cta":"Me conta nos comentários: que dúvida de saúde você nunca teve coragem de perguntar?","data_prevista":"2026-11-24","duracao_seg":45,"exemplo":true,"fontes":[],"formato":"reels","gancho":"Seis anos estudando para cuidar de pessoas. Agora começa a parte que mais importa.","historico":[{"acao":"Preparada pelo sistema","em":"2026-11-15T15:00:00-03:00","nota":"","por":null,"versao":1}],"legenda":"Seis anos de estudo. Plantões, livros, provas e muita gente que me ensinou pelo caminho.\n\nAgora sou médica e começo a atender aqui na região de Balneário Camboriú e Itajaí, em pronto-socorro e UBS.\n\nNeste perfil, vou explicar saúde de um jeito claro e responsável, sempre com base em ciência, e mostrar um pouco da rotina de quem está começando.\n\nQue dúvida de saúde você nunca teve coragem de perguntar? Me conta aqui embaixo.\n\nDra. Jaqueline Galiza · Médica · CRM-SC [número]","legenda_tela":"Agora começa a parte *que mais importa*.","objetivo":"Apresentar quem ela é e criar vínculo com quem chega ao perfil","pilar":"Bastidores e trajetória","publico":"Novos seguidores da região de Balneário Camboriú e Itajaí","roteiro":["Abertura olhando para a câmera: “Seis anos estudando para cuidar de pessoas. Agora começa a parte que mais importa.”","Quem eu sou: médica recém-formada, atendendo em pronto-socorro e UBS aqui na região de Balneário Camboriú e Itajaí.","O que aprendi: que escutar com atenção muda o atendimento tanto quanto saber o protocolo.","O que você vai encontrar aqui: saúde explicada com clareza, com base em ciência, e um pouco da rotina de quem está começando.","Fechamento: “Se fizer sentido para você, fica por aqui. E me conta: que dúvida de saúde você nunca teve coragem de perguntar?”"],"serie":"Apresentação","status":"aguardando","titulo":"Prazer, Dra. Jaqueline","versao":1},{"id":"caixinha-duvidas","conformidade":{"itens":[{"ok":true,"texto":"Aviso de que não há orientação individual por mensagem"},{"ok":true,"texto":"Respostas serão gerais, sem identificar quem perguntou"}],"status":"ok"},"cta":"Responder a caixinha","data_prevista":"2026-11-25","exemplo":true,"fontes":[],"formato":"stories","gancho":"Qual dúvida de saúde você quer ver explicada aqui?","historico":[{"acao":"Preparada pelo sistema","em":"2026-11-15T15:00:00-03:00","nota":"","por":null,"versao":1}],"legenda":"","objetivo":"Gerar conversa e descobrir pautas reais do público","pilar":"Relacionamento","publico":"Seguidores atuais","roteiro":["Story 1: foto dela (sem ambiente hospitalar com pacientes) + caixinha de perguntas: “Qual dúvida de saúde você quer ver explicada aqui?”","Story 2: aviso fixo: “Respondo dúvidas gerais. Não faço orientação individual por mensagem. Em emergência, ligue 192.”"],"serie":"Pergunta da semana","status":"aprovado","titulo":"Caixinha: o que você quer entender sobre saúde?","versao":1},{"id":"calor-verao","exemplo":true,"fontes":[],"formato":"carrossel","gancho":"","historico":[],"legenda":"","objetivo":"Conteúdo sazonal e regional (temporada em BC)","pilar":"Educação em saúde","publico":"Moradores e turistas de Balneário Camboriú","roteiro":[],"serie":"Saúde sem confusão","status":"pesquisa","titulo":"Calor do verão no litoral: sinais de que o corpo pede ajuda","versao":1},{"id":"diario-residencia","exemplo":true,"fontes":[],"formato":"reels","gancho":"","historico":[],"legenda":"","objetivo":"Conexão e acompanhamento da trajetória","pilar":"Bastidores e trajetória","publico":"Seguidores e estudantes de medicina","roteiro":[],"serie":"Diário da preparação","status":"ideia","titulo":"Diário da preparação para a residência","versao":1},{"id":"dor-aguda-cronica","capa":"Toda dor é igual?","conformidade":{"itens":[{"ok":true,"texto":"Definição de dor crônica confere com IASP/CID-11"},{"ok":true,"texto":"Não a apresenta como especialista em dor"},{"ok":false,"texto":"Em revisão: frase “não é coisa da idade” — conferir se não soa como crítica a quem já recebeu essa resposta de outro profissional"}],"status":"alerta"},"cta":"Salve e compartilhe com quem convive com dor.","data_prevista":"2026-12-01","exemplo":true,"fontes":[{"nome":"Treede RD et al. Chronic pain as a symptom or a disease: the IASP Classification of Chronic Pain for ICD-11. Pain. 2019;160(1):19-27","url":"https://pubmed.ncbi.nlm.nih.gov/30586067/"}],"formato":"carrossel","gancho":"A dor que avisa e a dor que fica: entender a diferença muda a forma de cuidar.","historico":[{"acao":"Preparada pelo sistema","em":"2026-11-15T15:00:00-03:00","nota":"","por":null,"versao":1}],"legenda":"Nem toda dor funciona do mesmo jeito.\n\nA dor aguda é um alarme. A dor crônica é aquela que persiste por mais de três meses e merece um cuidado próprio.\n\nConviver com dor não deveria ser tratado como normal.\n\nConteúdo educativo. Procure avaliação médica para o seu caso.\n\nDra. Jaqueline Galiza · Médica · CRM-SC [número]","objetivo":"Salvamentos e autoridade em tema de interesse dela","pilar":"Educação em saúde","publico":"Adultos que convivem com dor persistente","roteiro":["Capa: Toda dor é igual?","Dor aguda: um alarme do corpo. Começa de repente e costuma melhorar quando a causa é tratada.","Dor crônica: dor que persiste ou volta por mais de três meses.","A dor crônica é reconhecida pela classificação internacional de doenças como uma condição que merece cuidado próprio.","Sono, estresse e atividade física influenciam a forma como sentimos a dor.","Dor persistente não é “coisa da idade”. Merece avaliação."],"serie":"Dor sem mito","slides":6,"status":"revisao","titulo":"Dor aguda e dor crônica não são a mesma coisa","versao":1},{"id":"lombar-repouso","conformidade":{"itens":[{"ok":true,"texto":"Recomendação confere com a diretriz citada"},{"ok":true,"texto":"Inclui sinais de alerta e orientação de procurar atendimento"}],"status":"ok"},"cta":"Comente qual “mito ou evidência” você quer ver na próxima.","data_prevista":"2026-12-05","dica_gravacao":"Pode gravar em pé, com gesto leve de alongamento ao falar de movimento.","duracao_seg":45,"exemplo":true,"fontes":[{"nome":"NICE Guideline NG59 — Low back pain and sciatica in over 16s: assessment and management","url":"https://www.nice.org.uk/guidance/ng59"}],"formato":"reels","gancho":"Travou as costas e a primeira ideia é ficar deitado? A evidência aponta outro caminho.","historico":[{"acao":"Preparada pelo sistema","em":"2026-11-15T15:00:00-03:00","nota":"","por":null,"versao":1}],"legenda":"Repouso total na dor nas costas comum: mito ou evidência?\n\nAs diretrizes recomendam se manter ativo dentro do possível. E alguns sinais pedem avaliação imediata.\n\nConteúdo educativo. Procure avaliação para o seu caso.\n\nDra. Jaqueline Galiza · Médica · CRM-SC [número]","legenda_tela":"Repouso total *ajuda mesmo*?","objetivo":"Alcance e salvamentos","pilar":"Educação em saúde","publico":"Adultos com dor lombar ocasional","roteiro":["Gancho: “Travou as costas e a primeira ideia é ficar deitado? A evidência aponta outro caminho.”","Na dor lombar comum, as diretrizes recomendam manter as atividades do dia a dia dentro do possível, em vez de repouso total na cama.","Movimento leve e gradual costuma ajudar mais do que ficar parado.","Mas atenção: febre, perda de força nas pernas, alteração para urinar ou evacuar, ou dor após uma queda forte pedem atendimento.","Fechamento: “Mito ou evidência? Me conta nos comentários qual tema você quer ver na próxima.”"],"serie":"Mito ou evidência","status":"producao","titulo":"Dor nas costas pede repouso total?","versao":1},{"id":"ps-ou-ubs","capa":"Pronto-socorro ou UBS?","conformidade":{"itens":[{"ok":true,"texto":"Conteúdo educativo geral, sem orientação individual"},{"ok":true,"texto":"Inclui aviso de emergência (192)"},{"ok":true,"texto":"Fontes oficiais citadas"},{"ok":false,"texto":"Confirmar com a Secretaria de Saúde de BC/Itajaí se a lista de serviços da UBS confere com a realidade local"}],"status":"alerta"},"cta":"Salve este post e envie para alguém da sua família.","data_prevista":"2026-11-26","exemplo":true,"fontes":[{"nome":"Ministério da Saúde — Secretaria de Atenção Primária à Saúde","url":"https://www.gov.br/saude/pt-br/composicao/saps"},{"nome":"Ministério da Saúde — SAMU 192","url":"https://www.gov.br/saude/pt-br/composicao/saes/samu-192"}],"formato":"carrossel","gancho":"Você sabe onde ir quando sente algo? A escolha certa faz você ser atendido mais rápido.","historico":[{"acao":"Preparada pelo sistema","em":"2026-11-15T15:00:00-03:00","nota":"","por":null,"versao":1}],"legenda":"Trabalho em pronto-socorro e em UBS, e vejo todo dia como essa dúvida é comum.\n\nCada serviço tem um papel. Saber qual procurar ajuda você a ser atendido no lugar certo e deixa o pronto-socorro livre para quem está em situação grave.\n\nSalve para consultar quando precisar.\n\nEste conteúdo é educativo e não substitui avaliação médica. Em emergência, ligue 192.\n\nDra. Jaqueline Galiza · Médica · CRM-SC [número]","objetivo":"Gerar salvamentos e compartilhamentos com informação útil no dia a dia","pilar":"Educação em saúde","publico":"Moradores da região que usam o SUS","roteiro":["Capa: Pronto-socorro ou UBS? Saber onde ir faz diferença.","UBS: consultas de rotina, acompanhamento de pressão alta e diabetes, vacinas, curativos, pré-natal e renovação de receitas.","Pronto-socorro e UPA: situações urgentes que não podem esperar uma consulta agendada.","SAMU 192: emergência no local, quando a pessoa não pode ou não deve se deslocar.","Por que importa: quando casos de rotina vão ao pronto-socorro, todo mundo espera mais, inclusive quem está grave.","Na dúvida diante de um sinal de gravidade, procure o atendimento de urgência. Não espere.","Salve para consultar depois e envie para alguém da sua família."],"serie":"Saúde sem confusão","slides":7,"status":"aguardando","titulo":"Pronto-socorro ou UBS? Onde procurar atendimento","versao":1},{"id":"samu-192","conformidade":{"itens":[{"ok":true,"texto":"Lista de sinais de alerta é geral e educativa"},{"ok":true,"texto":"Sem cenas reais de atendimento"}],"status":"ok"},"cta":"Salve e envie para o grupo da família.","data_prevista":"2026-12-03","dica_gravacao":"Gravar em ambiente neutro (não dentro do pronto-socorro). Tom calmo, sem dramatizar.","duracao_seg":40,"exemplo":true,"fontes":[{"nome":"Ministério da Saúde — SAMU 192","url":"https://www.gov.br/saude/pt-br/composicao/saes/samu-192"}],"formato":"reels","gancho":"Tem situação em que você não deve ir de carro ao hospital. Você sabe quais são?","historico":[{"acao":"Preparada pelo sistema","em":"2026-11-15T15:00:00-03:00","nota":"","por":null,"versao":1}],"legenda":"Em algumas situações, a ajuda precisa chegar até você.\n\nSalve este vídeo e compartilhe com sua família.\n\nEm emergência: 192.\n\nDra. Jaqueline Galiza · Médica · CRM-SC [número]","legenda_tela":"Quando *ligar para o 192*","objetivo":"Utilidade pública, compartilhamentos","pilar":"Educação em saúde","publico":"Famílias da região","roteiro":["Gancho: “Tem situação em que você não deve ir de carro ao hospital. Você sabe quais são?”","Ligue 192 diante de: dor no peito forte ou que não passa, sinais de AVC (boca torta, fraqueza de um lado, fala enrolada), falta de ar intensa, desmaio, convulsão e acidentes graves.","Na ligação: diga o endereço com ponto de referência, o que aconteceu e se a pessoa está acordada e respirando.","Mantenha o telefone livre: a equipe pode retornar a ligação.","Fechamento: “Salve este vídeo. Em uma emergência, cada minuto conta.”"],"serie":"Saúde sem confusão","status":"producao","titulo":"Quando ligar para o 192","versao":1}]; window.MEDORA_DEMO_EQUIPE = [
   {
-    "id": "analgesico-dor-cabeca",
-    "conformidade": {
-      "itens": [
-        {
-          "ok": true,
-          "texto": "Critérios citados conferem com a ICHD-3 (≥15 dias/mês, uso regular há mais de 3 meses)"
-        },
-        {
-          "ok": true,
-          "texto": "Orienta procurar avaliação e não alterar medicação por conta própria"
-        },
-        {
-          "ok": true,
-          "texto": "Sem alarmismo nem promessa de cura"
-        },
-        {
-          "ok": true,
-          "texto": "Gancho provoca reflexão sem acusar o público"
-        }
-      ],
-      "status": "ok"
-    },
-    "cta": "Envie para alguém que vive com uma cartela de analgésico na bolsa.",
-    "data_prevista": "2026-11-28",
-    "duracao_seg": 50,
-    "exemplo": true,
-    "fontes": [
-      {
-        "nome": "International Classification of Headache Disorders, 3ª edição (ICHD-3) — 8.2 Medication-overuse headache",
-        "url": "https://ichd-3.org/8-headache-attributed-to-a-substance-or-its-withdrawal/8-2-medication-overuse-headache-moh/"
-      }
-    ],
-    "formato": "reels",
-    "gancho": "Você toma remédio para dor de cabeça quase todo dia? Isso pode estar alimentando a própria dor.",
-    "historico": [
-      {
-        "acao": "Preparada pelo sistema",
-        "em": "2026-11-15T15:00:00-03:00",
-        "nota": "",
-        "por": null,
-        "versao": 1
-      }
-    ],
-    "legenda": "Dor de cabeça frequente é muito comum, e o reflexo de tomar um analgésico também.\n\nO que pouca gente sabe: o uso muito frequente de remédios para dor pode manter a dor de cabeça. A classificação internacional das cefaleias reconhece esse quadro.\n\nDor frequente merece avaliação, não só alívio.\n\nConteúdo educativo. Não suspenda nem altere medicamentos sem orientação médica.\n\nDra. Jaqueline Galiza · Médica · CRM-SC [número]",
-    "legenda_tela": "Você toma analgésico *quase todo dia*?",
-    "objetivo": "Alcance com não seguidores e salvamentos",
-    "pilar": "Educação em saúde",
-    "publico": "Adultos que convivem com dor de cabeça frequente",
-    "roteiro": [
-      "Gancho: “Você toma remédio para dor de cabeça quase todo dia? Isso pode estar alimentando a própria dor.”",
-      "Existe um quadro chamado cefaleia por uso excessivo de medicamentos: a dor de cabeça fica mais frequente justamente por causa do uso repetido de analgésicos.",
-      "Pela classificação internacional, ele é considerado quando a dor aparece em 15 dias ou mais por mês e o remédio é usado com frequência há mais de três meses.",
-      "Isso não quer dizer que o remédio é o vilão. Quer dizer que dor frequente merece investigação, e não só alívio.",
-      "Fechamento: “Se você se reconhece aqui, procure uma avaliação médica. Não suspenda nem troque remédios por conta própria.”"
-    ],
-    "serie": "Dor sem mito",
-    "status": "aguardando",
-    "titulo": "Quando o remédio para dor de cabeça mantém a dor",
-    "versao": 1
+    "id": "head-marketing",
+    "ordem": 0,
+    "sigla": "HM",
+    "cargo": "Head de Marketing",
+    "missao": "Responde pelo crescimento do perfil. Planeja a semana, escolhe as pautas com mais chance de alcance e de salvamento, cobra qualidade da equipe e decide o que chega até você.",
+    "agora": "Equipe montada. Aguardando o CRM-SC para rodar o primeiro ciclo semanal.",
+    "resumo": "Fase de pré-lançamento.\n\n1. Banco de conteúdo: 9 peças de exemplo para testar o fluxo de aprovação.\n2. Editor de vídeo testado: a peça sobre dor de cabeça tem 2 versões de gancho para você escolher.\n3. Próximo passo: com o CRM ativo, rodar o primeiro ciclo real (3 roteiros por semana) e começar a medir a métrica principal.",
+    "limite": "aprovar no seu lugar, publicar ou passar por cima do Revisor"
   },
   {
-    "id": "apresentacao",
-    "conformidade": {
-      "itens": [
-        {
-          "ok": true,
-          "texto": "Sem menção a especialidade ou RQE"
-        },
-        {
-          "ok": true,
-          "texto": "Sem promessas ou comparação com colegas"
-        },
-        {
-          "ok": true,
-          "texto": "Sem pacientes, prontuários ou telas no vídeo"
-        },
-        {
-          "ok": false,
-          "texto": "Número do CRM-SC ainda não preenchido na legenda — obrigatório antes de publicar"
-        }
-      ],
-      "status": "alerta"
-    },
-    "cta": "Me conta nos comentários: que dúvida de saúde você nunca teve coragem de perguntar?",
-    "data_prevista": "2026-11-24",
-    "duracao_seg": 45,
-    "exemplo": true,
-    "fontes": [],
-    "formato": "reels",
-    "gancho": "Seis anos estudando para cuidar de pessoas. Agora começa a parte que mais importa.",
-    "historico": [
-      {
-        "acao": "Preparada pelo sistema",
-        "em": "2026-11-15T15:00:00-03:00",
-        "nota": "",
-        "por": null,
-        "versao": 1
-      }
-    ],
-    "legenda": "Seis anos de estudo. Plantões, livros, provas e muita gente que me ensinou pelo caminho.\n\nAgora sou médica e começo a atender aqui na região de Balneário Camboriú e Itajaí, em pronto-socorro e UBS.\n\nNeste perfil, vou explicar saúde de um jeito claro e responsável, sempre com base em ciência, e mostrar um pouco da rotina de quem está começando.\n\nQue dúvida de saúde você nunca teve coragem de perguntar? Me conta aqui embaixo.\n\nDra. Jaqueline Galiza · Médica · CRM-SC [número]",
-    "legenda_tela": "Agora começa a parte *que mais importa*.",
-    "objetivo": "Apresentar quem ela é e criar vínculo com quem chega ao perfil",
-    "pilar": "Bastidores e trajetória",
-    "publico": "Novos seguidores da região de Balneário Camboriú e Itajaí",
-    "roteiro": [
-      "Abertura olhando para a câmera: “Seis anos estudando para cuidar de pessoas. Agora começa a parte que mais importa.”",
-      "Quem eu sou: médica recém-formada, atendendo em pronto-socorro e UBS aqui na região de Balneário Camboriú e Itajaí.",
-      "O que aprendi: que escutar com atenção muda o atendimento tanto quanto saber o protocolo.",
-      "O que você vai encontrar aqui: saúde explicada com clareza, com base em ciência, e um pouco da rotina de quem está começando.",
-      "Fechamento: “Se fizer sentido para você, fica por aqui. E me conta: que dúvida de saúde você nunca teve coragem de perguntar?”"
-    ],
-    "serie": "Apresentação",
-    "status": "aguardando",
-    "titulo": "Prazer, Dra. Jaqueline",
-    "versao": 1
+    "id": "estrategista",
+    "ordem": 1,
+    "sigla": "ES",
+    "cargo": "Estrategista",
+    "missao": "Define pilares, séries e o calendário das próximas 3 semanas, com datas de SC e um teste de crescimento por semana.",
+    "agora": "",
+    "entregas": ["4 pilares de conteúdo", "Séries: Dor sem mito, Saúde sem confusão"],
+    "limite": "mudar o tom ou a identidade visual sem você"
   },
   {
-    "id": "caixinha-duvidas",
-    "conformidade": {
-      "itens": [
-        {
-          "ok": true,
-          "texto": "Aviso de que não há orientação individual por mensagem"
-        },
-        {
-          "ok": true,
-          "texto": "Respostas serão gerais, sem identificar quem perguntou"
-        }
-      ],
-      "status": "ok"
-    },
-    "cta": "Responder a caixinha",
-    "data_prevista": "2026-11-25",
-    "exemplo": true,
-    "fontes": [],
-    "formato": "stories",
-    "gancho": "Qual dúvida de saúde você quer ver explicada aqui?",
-    "historico": [
-      {
-        "acao": "Preparada pelo sistema",
-        "em": "2026-11-15T15:00:00-03:00",
-        "nota": "",
-        "por": null,
-        "versao": 1
-      }
-    ],
-    "legenda": "",
-    "objetivo": "Gerar conversa e descobrir pautas reais do público",
-    "pilar": "Relacionamento",
-    "publico": "Seguidores atuais",
-    "roteiro": [
-      "Story 1: foto dela (sem ambiente hospitalar com pacientes) + caixinha de perguntas: “Qual dúvida de saúde você quer ver explicada aqui?”",
-      "Story 2: aviso fixo: “Respondo dúvidas gerais. Não faço orientação individual por mensagem. Em emergência, ligue 192.”"
-    ],
-    "serie": "Pergunta da semana",
-    "status": "aprovado",
-    "titulo": "Caixinha: o que você quer entender sobre saúde?",
-    "versao": 1
+    "id": "pesquisador",
+    "ordem": 2,
+    "sigla": "PE",
+    "cargo": "Pesquisador",
+    "missao": "Busca o que está crescendo em saúde, separa as dúvidas reais do público e confere cada fonte oficial.",
+    "agora": "",
+    "entregas": ["Fontes das peças de exemplo: ICHD-3, Ministério da Saúde, NICE, IASP"],
+    "limite": "inventar fonte ou usar notícia alarmista como gancho"
   },
   {
-    "id": "calor-verao",
-    "exemplo": true,
-    "fontes": [],
-    "formato": "carrossel",
-    "gancho": "",
-    "historico": [],
-    "legenda": "",
-    "objetivo": "Conteúdo sazonal e regional (temporada em BC)",
-    "pilar": "Educação em saúde",
-    "publico": "Moradores e turistas de Balneário Camboriú",
-    "roteiro": [],
-    "serie": "Saúde sem confusão",
-    "status": "pesquisa",
-    "titulo": "Calor do verão no litoral: sinais de que o corpo pede ajuda",
-    "versao": 1
+    "id": "roteirista",
+    "ordem": 3,
+    "sigla": "RO",
+    "cargo": "Roteirista",
+    "missao": "Escreve na sua voz, na estrutura gancho, contexto, virada e chamada, com 3 opções de gancho por vídeo.",
+    "agora": "",
+    "entregas": ["Roteiros das 9 peças de exemplo", "2 ganchos para a peça sobre dor de cabeça"],
+    "limite": "revisar o próprio texto"
   },
   {
-    "id": "diario-residencia",
-    "exemplo": true,
-    "fontes": [],
-    "formato": "reels",
-    "gancho": "",
-    "historico": [],
-    "legenda": "",
-    "objetivo": "Conexão e acompanhamento da trajetória",
-    "pilar": "Bastidores e trajetória",
-    "publico": "Seguidores e estudantes de medicina",
-    "roteiro": [],
-    "serie": "Diário da preparação",
-    "status": "ideia",
-    "titulo": "Diário da preparação para a residência",
-    "versao": 1
+    "id": "revisor-conformidade",
+    "ordem": 4,
+    "sigla": "RC",
+    "cargo": "Revisor de Conformidade",
+    "missao": "Confere cada peça e cada vídeo pelas regras do CFM e da LGPD e checa as fontes. Trabalha de forma independente.",
+    "agora": "",
+    "entregas": ["Pareceres das 9 peças de exemplo", "Pendência registrada: número do CRM na legenda"],
+    "limite": "ser ignorado. Peça bloqueada só segue depois de corrigida"
   },
   {
-    "id": "dor-aguda-cronica",
-    "capa": "Toda dor é igual?",
-    "conformidade": {
-      "itens": [
-        {
-          "ok": true,
-          "texto": "Definição de dor crônica confere com IASP/CID-11"
-        },
-        {
-          "ok": true,
-          "texto": "Não a apresenta como especialista em dor"
-        },
-        {
-          "ok": false,
-          "texto": "Em revisão: frase “não é coisa da idade” — conferir se não soa como crítica a quem já recebeu essa resposta de outro profissional"
-        }
-      ],
-      "status": "alerta"
-    },
-    "cta": "Salve e compartilhe com quem convive com dor.",
-    "data_prevista": "2026-12-01",
-    "exemplo": true,
-    "fontes": [
-      {
-        "nome": "Treede RD et al. Chronic pain as a symptom or a disease: the IASP Classification of Chronic Pain for ICD-11. Pain. 2019;160(1):19-27",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/30586067/"
-      }
-    ],
-    "formato": "carrossel",
-    "gancho": "A dor que avisa e a dor que fica: entender a diferença muda a forma de cuidar.",
-    "historico": [
-      {
-        "acao": "Preparada pelo sistema",
-        "em": "2026-11-15T15:00:00-03:00",
-        "nota": "",
-        "por": null,
-        "versao": 1
-      }
-    ],
-    "legenda": "Nem toda dor funciona do mesmo jeito.\n\nA dor aguda é um alarme. A dor crônica é aquela que persiste por mais de três meses e merece um cuidado próprio.\n\nConviver com dor não deveria ser tratado como normal.\n\nConteúdo educativo. Procure avaliação médica para o seu caso.\n\nDra. Jaqueline Galiza · Médica · CRM-SC [número]",
-    "objetivo": "Salvamentos e autoridade em tema de interesse dela",
-    "pilar": "Educação em saúde",
-    "publico": "Adultos que convivem com dor persistente",
-    "roteiro": [
-      "Capa: Toda dor é igual?",
-      "Dor aguda: um alarme do corpo. Começa de repente e costuma melhorar quando a causa é tratada.",
-      "Dor crônica: dor que persiste ou volta por mais de três meses.",
-      "A dor crônica é reconhecida pela classificação internacional de doenças como uma condição que merece cuidado próprio.",
-      "Sono, estresse e atividade física influenciam a forma como sentimos a dor.",
-      "Dor persistente não é “coisa da idade”. Merece avaliação."
-    ],
-    "serie": "Dor sem mito",
-    "slides": 6,
-    "status": "revisao",
-    "titulo": "Dor aguda e dor crônica não são a mesma coisa",
-    "versao": 1
+    "id": "editor-video",
+    "ordem": 5,
+    "sigla": "ED",
+    "cargo": "Editor de vídeo",
+    "missao": "Transforma o seu vídeo bruto em Reels: corta as pausas, põe legenda palavra por palavra, acerta o volume e monta uma versão para cada gancho.",
+    "agora": "Vídeo de teste editado: dor de cabeça, versões v1 e v2.",
+    "entregas": ["Dor de cabeça v1: 47 s para 35 s, 6 pausas cortadas", "Dor de cabeça v2: 50 s para 37 s, 8 pausas cortadas"],
+    "limite": "mudar o sentido da sua fala ou usar voz sintética sua"
   },
   {
-    "id": "lombar-repouso",
-    "conformidade": {
-      "itens": [
-        {
-          "ok": true,
-          "texto": "Recomendação confere com a diretriz citada"
-        },
-        {
-          "ok": true,
-          "texto": "Inclui sinais de alerta e orientação de procurar atendimento"
-        }
-      ],
-      "status": "ok"
-    },
-    "cta": "Comente qual “mito ou evidência” você quer ver na próxima.",
-    "data_prevista": "2026-12-05",
-    "dica_gravacao": "Pode gravar em pé, com gesto leve de alongamento ao falar de movimento.",
-    "duracao_seg": 45,
-    "exemplo": true,
-    "fontes": [
-      {
-        "nome": "NICE Guideline NG59 — Low back pain and sciatica in over 16s: assessment and management",
-        "url": "https://www.nice.org.uk/guidance/ng59"
-      }
-    ],
-    "formato": "reels",
-    "gancho": "Travou as costas e a primeira ideia é ficar deitado? A evidência aponta outro caminho.",
-    "historico": [
-      {
-        "acao": "Preparada pelo sistema",
-        "em": "2026-11-15T15:00:00-03:00",
-        "nota": "",
-        "por": null,
-        "versao": 1
-      }
-    ],
-    "legenda": "Repouso total na dor nas costas comum: mito ou evidência?\n\nAs diretrizes recomendam se manter ativo dentro do possível. E alguns sinais pedem avaliação imediata.\n\nConteúdo educativo. Procure avaliação para o seu caso.\n\nDra. Jaqueline Galiza · Médica · CRM-SC [número]",
-    "legenda_tela": "Repouso total *ajuda mesmo*?",
-    "objetivo": "Alcance e salvamentos",
-    "pilar": "Educação em saúde",
-    "publico": "Adultos com dor lombar ocasional",
-    "roteiro": [
-      "Gancho: “Travou as costas e a primeira ideia é ficar deitado? A evidência aponta outro caminho.”",
-      "Na dor lombar comum, as diretrizes recomendam manter as atividades do dia a dia dentro do possível, em vez de repouso total na cama.",
-      "Movimento leve e gradual costuma ajudar mais do que ficar parado.",
-      "Mas atenção: febre, perda de força nas pernas, alteração para urinar ou evacuar, ou dor após uma queda forte pedem atendimento.",
-      "Fechamento: “Mito ou evidência? Me conta nos comentários qual tema você quer ver na próxima.”"
-    ],
-    "serie": "Mito ou evidência",
-    "status": "producao",
-    "titulo": "Dor nas costas pede repouso total?",
-    "versao": 1
-  },
-  {
-    "id": "ps-ou-ubs",
-    "capa": "Pronto-socorro ou UBS?",
-    "conformidade": {
-      "itens": [
-        {
-          "ok": true,
-          "texto": "Conteúdo educativo geral, sem orientação individual"
-        },
-        {
-          "ok": true,
-          "texto": "Inclui aviso de emergência (192)"
-        },
-        {
-          "ok": true,
-          "texto": "Fontes oficiais citadas"
-        },
-        {
-          "ok": false,
-          "texto": "Confirmar com a Secretaria de Saúde de BC/Itajaí se a lista de serviços da UBS confere com a realidade local"
-        }
-      ],
-      "status": "alerta"
-    },
-    "cta": "Salve este post e envie para alguém da sua família.",
-    "data_prevista": "2026-11-26",
-    "exemplo": true,
-    "fontes": [
-      {
-        "nome": "Ministério da Saúde — Secretaria de Atenção Primária à Saúde",
-        "url": "https://www.gov.br/saude/pt-br/composicao/saps"
-      },
-      {
-        "nome": "Ministério da Saúde — SAMU 192",
-        "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192"
-      }
-    ],
-    "formato": "carrossel",
-    "gancho": "Você sabe onde ir quando sente algo? A escolha certa faz você ser atendido mais rápido.",
-    "historico": [
-      {
-        "acao": "Preparada pelo sistema",
-        "em": "2026-11-15T15:00:00-03:00",
-        "nota": "",
-        "por": null,
-        "versao": 1
-      }
-    ],
-    "legenda": "Trabalho em pronto-socorro e em UBS, e vejo todo dia como essa dúvida é comum.\n\nCada serviço tem um papel. Saber qual procurar ajuda você a ser atendido no lugar certo e deixa o pronto-socorro livre para quem está em situação grave.\n\nSalve para consultar quando precisar.\n\nEste conteúdo é educativo e não substitui avaliação médica. Em emergência, ligue 192.\n\nDra. Jaqueline Galiza · Médica · CRM-SC [número]",
-    "objetivo": "Gerar salvamentos e compartilhamentos com informação útil no dia a dia",
-    "pilar": "Educação em saúde",
-    "publico": "Moradores da região que usam o SUS",
-    "roteiro": [
-      "Capa: Pronto-socorro ou UBS? Saber onde ir faz diferença.",
-      "UBS: consultas de rotina, acompanhamento de pressão alta e diabetes, vacinas, curativos, pré-natal e renovação de receitas.",
-      "Pronto-socorro e UPA: situações urgentes que não podem esperar uma consulta agendada.",
-      "SAMU 192: emergência no local, quando a pessoa não pode ou não deve se deslocar.",
-      "Por que importa: quando casos de rotina vão ao pronto-socorro, todo mundo espera mais, inclusive quem está grave.",
-      "Na dúvida diante de um sinal de gravidade, procure o atendimento de urgência. Não espere.",
-      "Salve para consultar depois e envie para alguém da sua família."
-    ],
-    "serie": "Saúde sem confusão",
-    "slides": 7,
-    "status": "aguardando",
-    "titulo": "Pronto-socorro ou UBS? Onde procurar atendimento",
-    "versao": 1
-  },
-  {
-    "id": "samu-192",
-    "conformidade": {
-      "itens": [
-        {
-          "ok": true,
-          "texto": "Lista de sinais de alerta é geral e educativa"
-        },
-        {
-          "ok": true,
-          "texto": "Sem cenas reais de atendimento"
-        }
-      ],
-      "status": "ok"
-    },
-    "cta": "Salve e envie para o grupo da família.",
-    "data_prevista": "2026-12-03",
-    "dica_gravacao": "Gravar em ambiente neutro (não dentro do pronto-socorro). Tom calmo, sem dramatizar.",
-    "duracao_seg": 40,
-    "exemplo": true,
-    "fontes": [
-      {
-        "nome": "Ministério da Saúde — SAMU 192",
-        "url": "https://www.gov.br/saude/pt-br/composicao/saes/samu-192"
-      }
-    ],
-    "formato": "reels",
-    "gancho": "Tem situação em que você não deve ir de carro ao hospital. Você sabe quais são?",
-    "historico": [
-      {
-        "acao": "Preparada pelo sistema",
-        "em": "2026-11-15T15:00:00-03:00",
-        "nota": "",
-        "por": null,
-        "versao": 1
-      }
-    ],
-    "legenda": "Em algumas situações, a ajuda precisa chegar até você.\n\nSalve este vídeo e compartilhe com sua família.\n\nEm emergência: 192.\n\nDra. Jaqueline Galiza · Médica · CRM-SC [número]",
-    "legenda_tela": "Quando *ligar para o 192*",
-    "objetivo": "Utilidade pública, compartilhamentos",
-    "pilar": "Educação em saúde",
-    "publico": "Famílias da região",
-    "roteiro": [
-      "Gancho: “Tem situação em que você não deve ir de carro ao hospital. Você sabe quais são?”",
-      "Ligue 192 diante de: dor no peito forte ou que não passa, sinais de AVC (boca torta, fraqueza de um lado, fala enrolada), falta de ar intensa, desmaio, convulsão e acidentes graves.",
-      "Na ligação: diga o endereço com ponto de referência, o que aconteceu e se a pessoa está acordada e respirando.",
-      "Mantenha o telefone livre: a equipe pode retornar a ligação.",
-      "Fechamento: “Salve este vídeo. Em uma emergência, cada minuto conta.”"
-    ],
-    "serie": "Saúde sem confusão",
-    "status": "producao",
-    "titulo": "Quando ligar para o 192",
-    "versao": 1
+    "id": "analista",
+    "ordem": 6,
+    "sigla": "AN",
+    "cargo": "Analista",
+    "missao": "Mede o que funcionou: salvamentos, compartilhamentos e novos seguidores. Propõe o próximo teste com base em dados.",
+    "agora": "",
+    "entregas": ["Métrica principal definida. A medição começa no lançamento"],
+    "limite": "confundir coincidência com causa"
   }
-];</script>
+]
+;</script>
 <script>
 (() => {
   "use strict";
@@ -884,6 +554,7 @@ details.dobra .dobra-corpo { padding: 8px 0 4px; display: flex; flex-direction: 
     aprovar: '<svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 3.5C19 16.5 12 21 12 21z"/><path d="m9 12 2 2 4-4"/></svg>',
     agenda: '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',
     conteudo: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>',
+    equipe: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M15 14.2c2.6-.4 4.9 1 5.5 4.3"/></svg>',
     gravar: '<svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><circle cx="12" cy="11" r="2.5"/><path d="M11 18h2"/></svg>',
     check: '<svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg>',
     atencao: '<svg viewBox="0 0 24 24"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg>',
@@ -894,13 +565,15 @@ details.dobra .dobra-corpo { padding: 8px 0 4px; display: flex; flex-direction: 
     { id: "aprovar", nome: "Aprovar" },
     { id: "agenda", nome: "Agenda" },
     { id: "conteudo", nome: "Conteúdo" },
-    { id: "gravar", nome: "Gravar" }
+    { id: "gravar", nome: "Gravar" },
+    { id: "equipe", nome: "Equipe" }
   ];
   const STATUS = {
     ideia:      { nome: "Ideia",                classe: "neutro" },
     pesquisa:   { nome: "Pesquisada",           classe: "neutro" },
     producao:   { nome: "Em produção",          classe: "" },
     revisao:    { nome: "Em revisão ética",     classe: "" },
+    edicao:     { nome: "Em edição",            classe: "" },
     aguardando: { nome: "Aguardando aprovação", classe: "ouro" },
     ajustes:    { nome: "Ajustes pedidos",      classe: "alerta" },
     aprovado:   { nome: "Aprovado",             classe: "ok" },
@@ -910,7 +583,7 @@ details.dobra .dobra-corpo { padding: 8px 0 4px; display: flex; flex-direction: 
   };
   const COLUNAS = [
     { nome: "Ideias", status: ["ideia", "pesquisa"] },
-    { nome: "Em produção", status: ["producao", "revisao", "ajustes"] },
+    { nome: "Em produção", status: ["producao", "revisao", "edicao", "ajustes"] },
     { nome: "Com a Dra.", status: ["aguardando"] },
     { nome: "Prontas", status: ["aprovado", "agendado"] },
     { nome: "No ar", status: ["publicado"] }
@@ -932,7 +605,9 @@ details.dobra .dobra-corpo { padding: 8px 0 4px; display: flex; flex-direction: 
     nomes: {},
     filtroPilar: "",
     ajusteAberto: "",
-    gavetaId: ""
+    gavetaId: "",
+    equipe: [],
+    versaoVista: {}
   };
   let db = null, userApi = null;
 
@@ -980,6 +655,8 @@ details.dobra .dobra-corpo { padding: 8px 0 4px; display: flex; flex-direction: 
     if (ir) { e.preventDefault(); location.hash = ir.dataset.ir; return; }
     const abrir = e.target.closest("[data-abrir]");
     if (abrir) { abrirGaveta(abrir.dataset.abrir); return; }
+    const v = e.target.closest("[data-versao]");
+    if (v) { const [pid, i] = v.dataset.versao.split("|"); estado.versaoVista[pid] = Number(i); redesenhar(); return; }
     const acao = e.target.closest("[data-acao]");
     if (acao) { tratarAcao(acao.dataset.acao, acao.dataset.id, acao); }
   });
@@ -1078,6 +755,13 @@ details.dobra .dobra-corpo { padding: 8px 0 4px; display: flex; flex-direction: 
     `;
   }
 
+  function listaVideos(p) { return Array.isArray(p.videos) ? p.videos.filter((x) => x && x.url) : []; }
+  function versaoAtual(p) {
+    const videos = listaVideos(p);
+    if (!videos.length) return null;
+    const escolhido = videos.findIndex((x) => x.rotulo && x.rotulo === p.video_escolhido);
+    return videos[Math.min(estado.versaoVista[p.id] ?? (escolhido >= 0 ? escolhido : 0), videos.length - 1)];
+  }
   function previa(p) {
     const legenda = p.legenda_tela || p.gancho || "";
     if (p.formato === "carrossel" || p.formato === "post") {
@@ -1090,6 +774,21 @@ details.dobra .dobra-corpo { padding: 8px 0 4px; display: flex; flex-direction: 
           <div class="pontos">${"<i></i>".repeat(Math.min(p.slides || 5, 8))}</div>
         </div>
         <p class="previa-nota">${p.slides ? esc(p.slides) + " slides · " : ""}prévia da capa</p>
+      </div>`;
+    }
+    const videos = listaVideos(p);
+    if (videos.length) {
+      const v = versaoAtual(p);
+      const i = videos.indexOf(v);
+      const botoes = videos.length > 1 ? `<div class="versoes" role="group" aria-label="Versões do gancho">${videos.map((x, k) =>
+        `<button type="button" data-versao="${esc(p.id)}|${k}" aria-pressed="${k === i}">${esc(x.rotulo || "v" + (k + 1))}${x.rotulo && x.rotulo === p.video_escolhido ? " ✓" : ""}</button>`).join("")}</div>` : "";
+      return `<div>
+        <div class="previa">
+          <video src="${esc(v.url)}" ${v.capa ? `poster="${esc(v.capa)}"` : ""} controls playsinline preload="metadata"></video>
+        </div>
+        ${botoes}
+        ${v.gancho ? `<p class="versao-gancho"><b>Gancho ${esc(v.rotulo || "")}:</b> ${esc(v.gancho)}</p>` : ""}
+        <p class="previa-nota">${v.duracao_seg ? esc(v.duracao_seg) + "s · " : ""}vídeo editado pelo sistema</p>
       </div>`;
     }
     const partes = String(legenda).split("*");
@@ -1108,8 +807,9 @@ details.dobra .dobra-corpo { padding: 8px 0 4px; display: flex; flex-direction: 
   function blocoParecer(p) {
     const c = p.conformidade || {};
     const itens = (c.itens || []).map((i) => `<li class="${i.ok ? "sim" : "nao"}">${i.ok ? ICONES.check : ICONES.atencao}<span>${esc(i.texto)}</span></li>`).join("");
-    const cls = c.status === "ok" ? "ok" : c.status === "bloqueio" ? "bloqueio" : "alerta";
-    const nome = c.status === "ok" ? "Sem pendências" : c.status === "bloqueio" ? "Bloqueada" : "Com pontos de atenção";
+    const bloq = c.status === "bloqueio" || c.status === "bloqueado";
+    const cls = c.status === "ok" ? "ok" : bloq ? "bloqueio" : "alerta";
+    const nome = c.status === "ok" ? "Sem pendências" : bloq ? "Bloqueada" : "Com pontos de atenção";
     return `<details class="dobra" ${c.status && c.status !== "ok" ? "open" : ""}>
       <summary>Revisão ética e CFM</summary>
       <div class="dobra-corpo"><span class="selo ${cls}">${nome}</span><ul class="parecer">${itens}</ul></div>
@@ -1134,7 +834,7 @@ details.dobra .dobra-corpo { padding: 8px 0 4px; display: flex; flex-direction: 
               </div>
             </div>`
           : `<div class="acoes">
-              <button class="btn primario" type="button" data-acao="aprovar" data-id="${esc(p.id)}" ${p.conformidade?.status === "bloqueio" ? "disabled" : ""}>${ICONES.check} Aprovar publicação</button>
+              <button class="btn primario" type="button" data-acao="aprovar" data-id="${esc(p.id)}" ${["bloqueio", "bloqueado"].includes(p.conformidade?.status) ? "disabled" : ""}>${ICONES.check} ${listaVideos(p).length > 1 ? "Aprovar versão " + esc(versaoAtual(p).rotulo || "") : "Aprovar publicação"}</button>
               <button class="btn" type="button" data-acao="abrir-ajuste" data-id="${esc(p.id)}">Pedir ajuste</button>
             </div>`;
       } else if (p.status === "aprovado" || p.status === "agendado") {
@@ -1147,6 +847,7 @@ details.dobra .dobra-corpo { padding: 8px 0 4px; display: flex; flex-direction: 
         <span class="selo neutro">${esc(FORMATOS[p.formato] || p.formato || "")}</span>
         ${p.exemplo ? '<span class="exemplo-tag">exemplo</span>' : ""}
       </div>
+      ${p.video_escolhido && p.status !== "aguardando" ? `<p class="aviso-carregando" style="margin:0">Versão escolhida: <b>${esc(p.video_escolhido)}</b></p>` : ""}
       <h3>${esc(p.titulo)}</h3>
       ${p.gancho ? `<p class="gancho">${esc(p.gancho)}</p>` : ""}
       ${p.status === "ajustes" && p.ajuste_nota ? `<p class="nota-ajuste"><strong>Ajuste pedido:</strong> ${esc(p.ajuste_nota)}</p>` : ""}
@@ -1326,17 +1027,17 @@ details.dobra .dobra-corpo { padding: 8px 0 4px; display: flex; flex-direction: 
   });
 
   /* ---------- Ações ---------- */
-  async function gravarStatus(p, novo, acao, nota) {
+  async function gravarStatus(p, novo, acao, nota, extra = {}) {
     if (estado.demo) {
       p.historico = [...(p.historico || []), { acao, por: "demo", em: new Date().toISOString(), nota: nota || "", versao: p.versao || 1 }];
-      p.status = novo; if (novo === "ajustes") p.ajuste_nota = nota;
-      try { localStorage.setItem("medora-demo", JSON.stringify(estado.pecas)); } catch {}
+      p.status = novo; if (novo === "ajustes") p.ajuste_nota = nota; Object.assign(p, extra);
+      try { localStorage.setItem("medora-demo-v2", JSON.stringify(estado.pecas)); } catch {}
       redesenhar(); return true;
     }
     if (!db) { toast("Sem conexão com os dados."); return false; }
     const historico = (p.historico || []).map((h) => ({ ...h }));
     historico.push({ acao, por: estado.meuId, em: new Date().toISOString(), nota: nota || "", versao: p.versao || 1 });
-    const corpo = { status: novo, historico };
+    const corpo = { status: novo, historico, ...extra };
     if (novo === "ajustes") corpo.ajuste_nota = nota;
     try {
       await db.doc("pecas/" + p.id).update(corpo);
@@ -1357,7 +1058,11 @@ details.dobra .dobra-corpo { padding: 8px 0 4px; display: flex; flex-direction: 
     if (acao === "cancelar-ajuste") { estado.ajusteAberto = ""; redesenhar(); return; }
     el.disabled = true;
     if (acao === "aprovar") {
-      if (await gravarStatus(p, "aprovado", "Aprovado")) toast("Aprovado. A peça entra na agenda.");
+      const versao = versaoAtual(p);
+      const varias = listaVideos(p).length > 1;
+      const extra = versao ? { video_escolhido: versao.rotulo || "" } : {};
+      if (await gravarStatus(p, "aprovado", varias ? `Aprovado (versão ${versao.rotulo})` : "Aprovado", "", extra))
+        toast(varias ? `Aprovado com a versão ${versao.rotulo}. A peça entra na agenda.` : "Aprovado. A peça entra na agenda.");
     } else if (acao === "enviar-ajuste") {
       const nota = (document.getElementById("aj-" + id)?.value || "").trim();
       if (!nota) { el.disabled = false; toast("Escreva o que precisa mudar."); return; }
@@ -1410,11 +1115,62 @@ details.dobra .dobra-corpo { padding: 8px 0 4px; display: flex; flex-direction: 
   $("#tp-fechar").addEventListener("click", fecharTp);
   $("#tp-tam").addEventListener("input", (e) => { $("#tp-texto").style.fontSize = e.target.value + "px"; });
 
+  /* ---------- Equipe ---------- */
+  const ETAPAS = [
+    { nome: "Pesquisa", status: ["ideia", "pesquisa"] },
+    { nome: "Roteiro", status: ["producao", "ajustes"] },
+    { nome: "Revisão ética", status: ["revisao"] },
+    { nome: "Edição", status: ["edicao"] },
+    { nome: "Com a Dra.", status: ["aguardando"] },
+    { nome: "Pronto", status: ["aprovado", "agendado", "publicado"] }
+  ];
+  function cartaoMembro(m) {
+    const entregas = (m.entregas || []).slice(0, 3).map((e) => `<li>${esc(e)}</li>`).join("");
+    return `<article class="cartao membro">
+      <div class="membro-topo"><span class="avatar" aria-hidden="true">${esc(m.sigla || "")}</span>
+        <div><h3>${esc(m.cargo)}</h3></div></div>
+      <p class="missao">${esc(m.missao || "")}</p>
+      <p class="agora ${m.agora ? "" : "parado"}"><span class="ponto"></span>${esc(m.agora || "Aguardando a próxima tarefa")}</p>
+      ${entregas ? `<div><span class="rotulo">Últimas entregas</span><ul class="entregas">${entregas}</ul></div>` : ""}
+      ${m.limite ? `<p class="limite">Não pode: ${esc(m.limite)}</p>` : ""}
+    </article>`;
+  }
+  function telaEquipe() {
+    const membros = [...estado.equipe].sort((a, b) => (a.ordem ?? 99) - (b.ordem ?? 99));
+    const head = membros.find((m) => m.id === "head-marketing");
+    const time = membros.filter((m) => m.id !== "head-marketing");
+    const esteira = ETAPAS.map((e) => { const n = porStatus(...e.status).length; return `<div class="etapa ${n ? "ativa" : ""}"><b class="num">${n}</b><span>${e.nome}</span></div>`; }).join("");
+    return `
+      <div class="cabecalho">
+        <span class="rotulo">Equipe de marketing</span>
+        <h1>Quem está trabalhando por você</h1>
+        <p>Uma equipe coordenada pelo Head de Marketing. Ela pesquisa, escreve, revisa e edita. Você só aprova.</p>
+      </div>
+      ${avisoCarregamento()}
+      <section class="secao" aria-labelledby="t-esteira">
+        <header><h2 id="t-esteira">Esteira de produção</h2><span class="rotulo">${estado.pecas.length} peças</span></header>
+        <div class="esteira">${esteira}</div>
+      </section>
+      ${head ? `<section class="secao"><article class="cartao head-card">
+        <span class="avatar" aria-hidden="true">${esc(head.sigla || "HM")}</span>
+        <div class="peca-corpo">
+          <div><span class="rotulo">Coordena a equipe</span><h2>${esc(head.cargo)}</h2></div>
+          <p class="missao">${esc(head.missao || "")}</p>
+          <p class="agora ${head.agora ? "" : "parado"}"><span class="ponto"></span>${esc(head.agora || "Aguardando o próximo ciclo")}</p>
+          ${head.resumo ? `<details class="dobra" open><summary>Plano da semana</summary><div class="dobra-corpo"><p class="texto-legenda">${esc(head.resumo)}</p></div></details>` : ""}
+        </div>
+      </article></section>` : ""}
+      ${time.length ? `<section class="secao"><header><h2>Time</h2><span class="rotulo">${time.length} agentes</span></header><div class="time">${time.map(cartaoMembro).join("")}</div></section>`
+        : (estado.carregado ? `<div class="vazio"><h3>Equipe ainda não conectada</h3><p>Quando o primeiro ciclo rodar, cada agente aparece aqui com o que está fazendo.</p></div>` : "")}
+      <div class="faixa" style="margin-top:22px">${ICONES.escudo}<p><strong>Revisão independente.</strong> O Revisor de Conformidade confere cada peça e cada vídeo. Peça bloqueada não chega até você, e nada é publicado sem a sua aprovação.</p></div>
+    `;
+  }
+
   /* ---------- Render ---------- */
   function render() {
     desenharNav();
     const r = rotaAtual();
-    const telas = { inicio: telaInicio, aprovar: telaAprovar, agenda: telaAgenda, conteudo: telaConteudo, gravar: telaGravar };
+    const telas = { inicio: telaInicio, aprovar: telaAprovar, agenda: telaAgenda, conteudo: telaConteudo, gravar: telaGravar, equipe: telaEquipe };
     const caixa = $("#conteudo");
     const abertos = new Set([...caixa.querySelectorAll("details[open][data-k]")].map((d) => d.dataset.k));
     caixa.innerHTML = telas[r]();
@@ -1430,9 +1186,10 @@ details.dobra .dobra-corpo { padding: 8px 0 4px; display: flex; flex-direction: 
     const cl = window.claude;
     if (Array.isArray(window.MEDORA_DEMO)) {
       let salvas = null;
-      try { salvas = JSON.parse(localStorage.getItem("medora-demo") || "null"); } catch {}
+      try { salvas = JSON.parse(localStorage.getItem("medora-demo-v2") || "null"); } catch {}
       estado.demo = true; estado.meuId = "demo"; estado.nomes = { demo: "Você" };
       estado.pecas = Array.isArray(salvas) && salvas.length ? salvas : window.MEDORA_DEMO.map((p) => ({ ...p }));
+      estado.equipe = Array.isArray(window.MEDORA_DEMO_EQUIPE) ? window.MEDORA_DEMO_EQUIPE : [];
       estado.carregado = true; render(); return;
     }
     if (!cl || typeof cl.use !== "function") { estado.semDados = true; render(); return; }
@@ -1447,6 +1204,10 @@ details.dobra .dobra-corpo { padding: 8px 0 4px; display: flex; flex-direction: 
     try { db = await cl.use("db"); } catch { db = null; }
     if (!db) { estado.semDados = true; render(); return; }
     const timer = setTimeout(() => { if (!estado.carregado) { estado.lento = true; render(); } }, 10000);
+    db.collection("equipe").onSnapshot((snap) => {
+      estado.equipe = snap.docs.filter((d) => d.exists).map((d) => ({ id: d.id, ...d.data() }));
+      if (rotaAtual() === "equipe") redesenhar();
+    }, () => {});
     db.collection("pecas").onSnapshot(async (snap) => {
       estado.pecas = snap.docs.filter((d) => d.exists).map((d) => ({ id: d.id, ...d.data() }));
       if (!snap.metadata.fromCache) { estado.carregado = true; estado.lento = false; clearTimeout(timer); }
