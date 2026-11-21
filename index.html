@@ -15,7 +15,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* Layout: consultório de alto padrão — coluna de navegação discreta à esquerda (desktop) / barra inferior (celular), conteúdo em cartões creme e branco com fios dourados.
+/* Layout: consultório de alto padrão. Três níveis de superfície: chão creme; painéis de linho para informação (sem borda);
+   cartões brancos só para o que pede ação. Uma faixa de bronze dourado abre o Início. Cada pilar tem um tom suave próprio.
    Identidade fixa da marca (design-guide.md): tema único claro — a marca proíbe fundos escuros. */
 :root {
   color-scheme: light;
@@ -29,6 +30,14 @@
   --dourado-escuro: #8F6E22;
   --dourado-claro: #F3EAD3;
   --fio: #E3D8C3;
+  --linho: #EEE6D8;
+  --linho-2: #E6DCCB;
+  --bronze: #6B5422;
+  --bronze-2: #8F6E22;
+  --p-educacao: #5F8770;
+  --p-bastidores: #A8736B;
+  --p-valores: #5F7590;
+  --p-relacao: #A47F3E;
   --ok: #4E7A57;
   --ok-fundo: #E7EFE5;
   --alerta: #A86A12;
@@ -429,6 +438,113 @@ details.dobra .dobra-corpo { padding: 8px 0 4px; display: flex; flex-direction: 
   .gaveta { animation: entra .22s ease-out; }
   @keyframes entra { from { transform: translateX(24px); opacity: .6; } to { transform: none; opacity: 1; } }
 }
+
+/* ================= Visual v2 ================= */
+h1 { font-size: clamp(28px, 4.6vw, 38px); }
+.rotulo { color: var(--dourado-escuro); letter-spacing: .1em; }
+.cabecalho { gap: 8px; margin-bottom: 28px; }
+.cabecalho .rotulo::before { content: ""; display: inline-block; width: 22px; height: 1px; background: var(--dourado); vertical-align: middle; margin-right: 10px; }
+.secao > header h2 { font-size: 24px; }
+.cartao { border-color: transparent; box-shadow: 0 1px 2px rgba(60,45,15,.06), 0 12px 32px -12px rgba(60,45,15,.18); border-radius: 14px; padding: 22px; }
+.painel { background: var(--linho); border-radius: 14px; padding: 22px; min-width: 0; }
+
+/* Navegação */
+@media (min-width: 900px) {
+  .lateral { background: var(--linho); border-right: 0; }
+  .lateral .aba { color: var(--texto-2); }
+  .lateral .aba:hover { background: color-mix(in srgb, var(--branco) 55%, transparent); }
+  .lateral .aba[aria-current="page"] { background: var(--branco); color: var(--carvao); box-shadow: 0 1px 2px rgba(60,45,15,.08); font-weight: 500; }
+  .lateral .aba[aria-current="page"] svg { stroke: var(--dourado-escuro); }
+  .lateral .rodape { border-top: 1px solid var(--linho-2); padding-top: 14px; }
+}
+.abas { background: color-mix(in srgb, var(--branco) 94%, transparent); backdrop-filter: blur(10px); }
+.aba[aria-current="page"] { font-weight: 600; }
+
+/* Início: faixa de abertura */
+.hero {
+  position: relative; overflow: hidden; border-radius: 18px; color: var(--creme);
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(201,168,76,.55) 0%, rgba(201,168,76,0) 55%),
+    linear-gradient(135deg, var(--bronze) 0%, var(--bronze-2) 70%, #A8883A 100%);
+  padding: 30px 26px; display: flex; flex-direction: column; gap: 14px;
+  box-shadow: 0 18px 40px -18px rgba(80,58,15,.55);
+}
+.hero-marca { position: absolute; right: -30px; bottom: -40px; width: 230px; opacity: .14; filter: brightness(3) saturate(0); pointer-events: none; }
+.hero-data { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: rgba(245,240,232,.78); }
+.hero h1 { color: var(--creme); font-size: clamp(28px, 5vw, 40px); max-width: 18ch; }
+.hero p { color: rgba(245,240,232,.9); max-width: 46ch; font-size: 16px; }
+.hero p b { color: #FFFFFF; font-weight: 600; }
+.hero-acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; position: relative; }
+.btn.claro { background: var(--creme); border-color: var(--creme); color: var(--carvao); font-weight: 600; }
+.btn.claro:hover { background: #FFFFFF; }
+.btn.vazado { border-color: rgba(245,240,232,.55); color: var(--creme); }
+.btn.vazado:hover { background: rgba(245,240,232,.12); }
+.aviso-fase { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--texto-2); margin-top: 16px; }
+.aviso-fase svg { flex: none; width: 20px; height: 20px; stroke: var(--dourado-escuro); fill: none; stroke-width: 1.5; margin-top: 1px; }
+.aviso-fase strong { color: var(--carvao); font-weight: 600; }
+
+/* Início: linha de números */
+.numeros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--branco); border-radius: 14px; overflow: hidden; box-shadow: 0 1px 2px rgba(60,45,15,.06); }
+@media (min-width: 700px) { .numeros { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.numero { background: none; border: 0; text-align: left; padding: 18px 20px; display: flex; flex-direction: column; gap: 4px; min-width: 0; border-left: 1px solid var(--linho-2); border-top: 1px solid var(--linho-2); }
+.numero:hover { background: var(--dourado-claro); }
+.numero b { font-family: var(--f-titulo); font-size: 36px; font-weight: 500; line-height: 1; color: var(--carvao); }
+.numero b.pequeno { font-size: 20px; line-height: 1.2; }
+.numero .r { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--texto-3); font-weight: 500; }
+.numero .d { font-size: 13px; color: var(--texto-2); }
+.numero:first-child b { color: var(--dourado-escuro); }
+
+/* Pilares */
+.pilar { display: inline-flex; align-items: center; gap: 7px; }
+.pilar::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--cor-pilar, var(--dourado)); flex: none; }
+[data-pilar="educacao"] { --cor-pilar: var(--p-educacao); }
+[data-pilar="bastidores"] { --cor-pilar: var(--p-bastidores); }
+[data-pilar="valores"] { --cor-pilar: var(--p-valores); }
+[data-pilar="relacao"] { --cor-pilar: var(--p-relacao); }
+.chip[data-pilar] { display: inline-flex; align-items: center; gap: 8px; }
+.chip[data-pilar]::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--cor-pilar); }
+
+/* Aprovação */
+@media (min-width: 760px) { .peca { grid-template-columns: 236px minmax(0, 1fr); gap: 26px; } }
+.previa { max-width: 236px; border-radius: 18px; border: 0; box-shadow: 0 14px 30px -14px rgba(60,45,15,.45); }
+.peca h3 { font-size: 24px; }
+.gancho { font-size: 18px; border-left-width: 3px; }
+.meta { background: var(--linho); border-radius: 10px; padding: 14px 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 1100px) { .meta { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.peca .acoes { border-top: 1px solid var(--linho-2); padding-top: 16px; }
+.btn.primario { color: var(--carvao); font-weight: 600; box-shadow: 0 6px 16px -8px rgba(143,110,34,.7); }
+
+/* Conteúdo: raias */
+.coluna { background: var(--linho); border-radius: 14px; padding: 14px; }
+.coluna > header { border-bottom: 0; padding: 2px 4px 6px; }
+.coluna > header h3 { font-size: 18px; }
+.coluna > header span { background: var(--branco); border-radius: 999px; padding: 1px 10px; font-weight: 600; color: var(--texto-2); }
+.mini { border: 0; border-top: 3px solid var(--cor-pilar, var(--fio)); border-radius: 10px; box-shadow: 0 1px 2px rgba(60,45,15,.07); }
+.mini:hover { box-shadow: 0 6px 18px -8px rgba(60,45,15,.35); }
+
+/* Agenda */
+.agenda-dia { border-top-color: var(--linho-2); align-items: center; }
+.agenda-dia .data { width: 52px; height: 56px; justify-content: center; border-radius: 12px; }
+.agenda-dia.hoje .data { background: var(--dourado); }
+.agenda-dia.hoje .data b, .agenda-dia.hoje .data span { color: var(--carvao); }
+.agenda-dia.tem .data { background: var(--linho); }
+.agenda-semana { font-style: normal; font-size: 13px; font-family: var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--dourado-escuro); font-weight: 600; }
+.item-agenda { border: 0; border-left: 0; background: var(--linho); border-radius: 10px; }
+.item-agenda:hover { background: var(--dourado-claro); }
+.item-agenda .t::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--cor-pilar, var(--dourado)); margin-right: 8px; vertical-align: 1px; }
+
+/* Gravar */
+.checklist .n { width: 30px; height: 30px; border-radius: 50%; background: var(--branco); display: grid; place-items: center; font-size: 17px; }
+.checklist li { grid-template-columns: 30px minmax(0, 1fr); align-items: start; }
+
+/* Equipe: tons por função */
+.membro .avatar, .head-card .avatar { background: color-mix(in srgb, var(--cor-pilar, var(--dourado)) 16%, var(--branco)); color: var(--cor-pilar, var(--dourado-escuro)); border-color: color-mix(in srgb, var(--cor-pilar, var(--dourado)) 45%, transparent); }
+.head-card { background: var(--branco); border: 1px solid var(--dourado); }
+.esteira { gap: 0; background: var(--branco); border-radius: 14px; overflow: hidden; box-shadow: 0 1px 2px rgba(60,45,15,.06); }
+.etapa { border: 0; border-radius: 0; border-left: 1px solid var(--linho-2); }
+.etapa:first-child { border-left: 0; }
+.etapa.ativa { background: var(--dourado-claro); }
+@media (max-width: 560px) { .etapa:nth-child(4) { border-left: 0; } .etapa:nth-child(n+4) { border-top: 1px solid var(--linho-2); } }
 </style>
 
 <div class="app">
@@ -589,6 +705,8 @@ details.dobra .dobra-corpo { padding: 8px 0 4px; display: flex; flex-direction: 
     { nome: "No ar", status: ["publicado"] }
   ];
   const FORMATOS = { reels: "Reels", carrossel: "Carrossel", stories: "Stories", post: "Post" };
+  const CHAVE_PILAR = { "Educação em saúde": "educacao", "Bastidores e trajetória": "bastidores", "Valores e visão": "valores", "Relacionamento": "relacao" };
+  const pilarAttr = (n) => CHAVE_PILAR[n] ? `data-pilar="${CHAVE_PILAR[n]}"` : "";
   const PILARES = ["Educação em saúde", "Bastidores e trajetória", "Valores e visão", "Relacionamento"];
   const DIAS = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
   const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
@@ -686,65 +804,57 @@ details.dobra .dobra-corpo { padding: 8px 0 4px; display: flex; flex-direction: 
     const futuras = ordenadasPorData(estado.pecas.filter((p) => p.data_prevista && p.data_prevista >= hojeISO() && !["arquivado", "publicado", "ideia", "pesquisa"].includes(p.status)));
     const proxima = futuras[0];
     const exemplo = estado.pecas.some((p) => p.exemplo);
+    const hoje = new Date();
+    const dataExtenso = hoje.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
+    const chamada = !estado.carregado ? "Carregando o que preparamos para você…"
+      : pend.length ? `<b>${pend.length} ${pend.length === 1 ? "peça espera" : "peças esperam"} a sua aprovação.</b> Assista, confira e aprove pelo celular, em poucos minutos.`
+      : gravar.length ? `Nada para aprovar agora. <b>${gravar.length} ${gravar.length === 1 ? "roteiro está pronto" : "roteiros estão prontos"}</b> para a próxima gravação.`
+      : "Tudo em dia. A equipe está preparando as próximas pautas.";
     return `
-      <div class="cabecalho">
-        <span class="saudacao">${saudacao()}, Dra. Jaqueline</span>
-        <h1>Sua presença, com calma e constância.</h1>
-        <p>O que precisa de você esta semana, o que está pronto e como o perfil está evoluindo.</p>
-      </div>
+      <section class="hero" aria-labelledby="t-hero">
+        <img class="hero-marca" src="monograma.png" alt="">
+        <span class="hero-data">${esc(dataExtenso)}</span>
+        <h1 id="t-hero">${saudacao()}, Dra. Jaqueline.</h1>
+        <p>${chamada}</p>
+        <div class="hero-acoes">
+          ${pend.length ? `<button class="btn claro" type="button" data-ir="aprovar">${ICONES.check} Começar aprovação</button>` : ""}
+          <button class="btn vazado" type="button" data-ir="${gravar.length ? "gravar" : "conteudo"}">${gravar.length ? "Ver roteiros para gravar" : "Ver banco de conteúdo"}</button>
+        </div>
+      </section>
       ${avisoCarregamento()}
-      <div class="faixa">
-        ${ICONES.escudo}
-        <p><strong>Pré-lançamento.</strong> As publicações começam quando o CRM-SC estiver ativo. Até lá, o sistema prepara o banco de conteúdo e nada vai ao ar.${exemplo ? " As peças marcadas como <em>exemplo</em> servem para testar o fluxo." : ""}</p>
-      </div>
+      <p class="aviso-fase">${ICONES.escudo}<span><strong>Pré-lançamento.</strong> As publicações começam quando o CRM-SC estiver ativo. Até lá, a equipe monta o banco de conteúdo e nada vai ao ar.${exemplo ? " As peças marcadas como exemplo servem para testar o fluxo." : ""}</span></p>
 
       <section class="secao" aria-label="Resumo">
-        <div class="blocos">
-          <button class="bloco destaque" type="button" data-ir="aprovar">
-            <span class="rotulo">Para aprovar</span>
-            <span class="valor num">${pend.length}</span>
-            <span class="desc">${pend.length === 1 ? "peça esperando você" : "peças esperando você"}</span>
-          </button>
-          <button class="bloco" type="button" data-ir="gravar">
-            <span class="rotulo">Para gravar</span>
-            <span class="valor num">${gravar.length}</span>
-            <span class="desc">roteiros prontos</span>
-          </button>
-          <button class="bloco" type="button" data-ir="conteudo">
-            <span class="rotulo">Banco pronto</span>
-            <span class="valor num">${prontas.length}</span>
-            <span class="desc">aprovadas, aguardando a data</span>
-          </button>
-          <button class="bloco" type="button" data-ir="agenda">
-            <span class="rotulo">Próxima publicação</span>
-            <span class="valor pequeno">${proxima ? esc(dataCurta(proxima.data_prevista)) : "—"}</span>
-            <span class="desc">${proxima ? esc(proxima.titulo) : "nada agendado"}</span>
-          </button>
+        <div class="numeros">
+          <button class="numero" type="button" data-ir="aprovar"><span class="r">Para aprovar</span><b class="num">${pend.length}</b><span class="d">${pend.length === 1 ? "peça esperando você" : "peças esperando você"}</span></button>
+          <button class="numero" type="button" data-ir="gravar"><span class="r">Para gravar</span><b class="num">${gravar.length}</b><span class="d">roteiros prontos</span></button>
+          <button class="numero" type="button" data-ir="conteudo"><span class="r">Banco pronto</span><b class="num">${prontas.length}</b><span class="d">aprovadas, aguardando a data</span></button>
+          <button class="numero" type="button" data-ir="agenda"><span class="r">Próxima publicação</span><b class="pequeno">${proxima ? esc(dataCurta(proxima.data_prevista)) : "—"}</b><span class="d">${proxima ? esc(proxima.titulo) : "nada agendado"}</span></button>
         </div>
       </section>
 
       <div class="duas-col secao">
         <section class="cartao" aria-labelledby="t-ritmo">
-          <header style="margin-bottom:14px"><span class="rotulo">Ritmo da semana</span><h3 id="t-ritmo">Duas horas, bem usadas</h3></header>
+          <header style="margin-bottom:14px;display:flex;flex-direction:column;gap:4px"><span class="rotulo">Ritmo da semana</span><h3 id="t-ritmo">Duas horas, bem usadas</h3></header>
           <div class="semana">
-            <div class="semana-dia"><span class="dia">seg</span><span class="tarefa">Relatório da semana<span>O sistema mostra o que funcionou e propõe as pautas.</span></span><span class="tempo">sistema</span></div>
+            <div class="semana-dia"><span class="dia">seg</span><span class="tarefa">Relatório da semana<span>A equipe mostra o que funcionou e propõe as pautas.</span></span><span class="tempo">equipe</span></div>
             <div class="semana-dia"><span class="dia">qui</span><span class="tarefa">Sessão de gravação<span>4 a 6 vídeos curtos, com roteiro e teleprompter.</span></span><span class="tempo num">70 min</span></div>
             <div class="semana-dia"><span class="dia">sex</span><span class="tarefa">Sessão de aprovação<span>Assistir, aprovar ou pedir ajuste pelo celular.</span></span><span class="tempo num">40 min</span></div>
           </div>
           <div class="orcamento" style="margin-top:16px">
             <div class="barra-tempo" role="img" aria-label="70 minutos de gravação, 40 de aprovação e 10 de folga, de 120 minutos">
               <span style="width:58.3%;background:var(--dourado)"></span>
-              <span style="width:33.3%;background:var(--dourado-escuro)"></span>
-              <span style="width:8.4%;background:var(--fio)"></span>
+              <span style="width:33.3%;background:var(--bronze-2)"></span>
+              <span style="width:8.4%;background:var(--linho-2)"></span>
             </div>
             <div class="legenda-tempo">
               <span><i style="background:var(--dourado)"></i>Gravação 70 min</span>
-              <span><i style="background:var(--dourado-escuro)"></i>Aprovação 40 min</span>
-              <span><i style="background:var(--fio)"></i>Folga 10 min</span>
+              <span><i style="background:var(--bronze-2)"></i>Aprovação 40 min</span>
+              <span><i style="background:var(--linho-2)"></i>Folga 10 min</span>
             </div>
           </div>
         </section>
-        <section class="cartao norte" aria-labelledby="t-norte">
+        <section class="painel norte" aria-labelledby="t-norte">
           <span class="rotulo">Métrica principal</span>
           <h3 id="t-norte">Ações de valor por semana</h3>
           <p class="formula">salvamentos + compartilhamentos + novos seguidores vindos de quem ainda não seguia</p>
@@ -852,7 +962,7 @@ details.dobra .dobra-corpo { padding: 8px 0 4px; display: flex; flex-direction: 
       ${p.gancho ? `<p class="gancho">${esc(p.gancho)}</p>` : ""}
       ${p.status === "ajustes" && p.ajuste_nota ? `<p class="nota-ajuste"><strong>Ajuste pedido:</strong> ${esc(p.ajuste_nota)}</p>` : ""}
       <dl class="meta">
-        <div><dt>Pilar</dt><dd>${esc(p.pilar || "—")}</dd></div>
+        <div><dt>Pilar</dt><dd><span class="pilar" ${pilarAttr(p.pilar)}>${esc(p.pilar || "—")}</span></dd></div>
         <div><dt>Objetivo</dt><dd>${esc(p.objetivo || "—")}</dd></div>
         <div><dt>Para quem</dt><dd>${esc(p.publico || "—")}</dd></div>
         <div><dt>Data prevista</dt><dd>${esc(dataCurta(p.data_prevista))}</dd></div>
@@ -911,12 +1021,12 @@ details.dobra .dobra-corpo { padding: 8px 0 4px; display: flex; flex-direction: 
         const dia = new Date(ini); dia.setDate(ini.getDate() + d);
         const k = iso(dia);
         const itens = (porDia[k] || []).map((p) => `
-          <button class="item-agenda" type="button" data-abrir="${esc(p.id)}">
+          <button class="item-agenda" ${pilarAttr(p.pilar)} type="button" data-abrir="${esc(p.id)}">
             <span class="f">${esc(FORMATOS[p.formato] || "")}</span>
             <span class="t">${esc(p.titulo)}</span>
             ${selo(p.status)}
           </button>`).join("");
-        html += `<div class="agenda-dia ${k === hoje ? "hoje" : ""}">
+        html += `<div class="agenda-dia ${k === hoje ? "hoje" : ""} ${(porDia[k] || []).length ? "tem" : ""}">
           <div class="data"><b class="num">${dia.getDate()}</b><span>${DIAS[dia.getDay()]}</span></div>
           <div class="itens">${itens || '<span class="livre">livre</span>'}</div>
         </div>`;
@@ -938,12 +1048,12 @@ details.dobra .dobra-corpo { padding: 8px 0 4px; display: flex; flex-direction: 
   function telaConteudo() {
     const filtradas = estado.pecas.filter((p) => !estado.filtroPilar || p.pilar === estado.filtroPilar);
     const chips = [`<button class="chip" type="button" data-acao="filtro" data-id="" aria-pressed="${!estado.filtroPilar}">Todos os pilares</button>`]
-      .concat(PILARES.map((n) => `<button class="chip" type="button" data-acao="filtro" data-id="${esc(n)}" aria-pressed="${estado.filtroPilar === n}">${esc(n)}</button>`)).join("");
+      .concat(PILARES.map((n) => `<button class="chip" ${pilarAttr(n)} type="button" data-acao="filtro" data-id="${esc(n)}" aria-pressed="${estado.filtroPilar === n}">${esc(n)}</button>`)).join("");
     const colunas = COLUNAS.map((c) => {
       const itens = ordenadasPorData(filtradas.filter((p) => c.status.includes(p.status)));
       return `<section class="coluna">
         <header><h3>${esc(c.nome)}</h3><span class="num">${itens.length}</span></header>
-        ${itens.map((p) => `<button class="mini" type="button" data-abrir="${esc(p.id)}">
+        ${itens.map((p) => `<button class="mini" ${pilarAttr(p.pilar)} type="button" data-abrir="${esc(p.id)}">
           <span class="t">${esc(p.titulo)}</span>
           <span class="s"><span>${esc(FORMATOS[p.formato] || "")}</span><span>${esc(p.pilar || "")}</span>${p.data_prevista ? `<span>${esc(dataCurta(p.data_prevista))}</span>` : ""}</span>
           <span>${selo(p.status)}</span>
@@ -982,7 +1092,7 @@ details.dobra .dobra-corpo { padding: 8px 0 4px; display: flex; flex-direction: 
         <p>Grave todos de uma vez, sem se preocupar com erros: o sistema corta pausas e repetições na edição. Depois, é só colocar os arquivos na pasta de entrada.</p>
       </div>
       ${avisoCarregamento()}
-      <section class="cartao" aria-labelledby="t-check">
+      <section class="painel" aria-labelledby="t-check">
         <span class="rotulo">Antes de começar</span>
         <h3 id="t-check" style="margin:4px 0 14px">Checklist rápido</h3>
         <ul class="checklist">
@@ -1124,9 +1234,10 @@ details.dobra .dobra-corpo { padding: 8px 0 4px; display: flex; flex-direction: 
     { nome: "Com a Dra.", status: ["aguardando"] },
     { nome: "Pronto", status: ["aprovado", "agendado", "publicado"] }
   ];
+  const TOM_EQUIPE = { estrategista: "valores", pesquisador: "educacao", roteirista: "bastidores", "revisor-conformidade": "valores", "editor-video": "relacao", analista: "educacao" };
   function cartaoMembro(m) {
     const entregas = (m.entregas || []).slice(0, 3).map((e) => `<li>${esc(e)}</li>`).join("");
-    return `<article class="cartao membro">
+    return `<article class="cartao membro" ${TOM_EQUIPE[m.id] ? `data-pilar="${TOM_EQUIPE[m.id]}"` : ""}>
       <div class="membro-topo"><span class="avatar" aria-hidden="true">${esc(m.sigla || "")}</span>
         <div><h3>${esc(m.cargo)}</h3></div></div>
       <p class="missao">${esc(m.missao || "")}</p>
