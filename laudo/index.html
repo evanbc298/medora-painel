@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Laudo de Check-up</title>
+<meta name="claude:search" content="Protótipo de laudo de check-up de saúde entregue ao paciente, com dados fictícios: nota de saúde em anel, mapa por área do corpo, plano de três metas, indicadores com régua de faixas, riscos mostrados em grade de 100 pessoas e questionários de estilo de vida. Visual creme e dourado, pensado para o celular.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: cuidadoso, claro e elegante; um documento médico que o paciente tem vontade de abrir.
+   IDEA: a pasta de check-up de um consultório de alto padrão: capa com a nota, depois folhas por área.
+   PICTURE: anel da nota de saúde com o mapa por área ao lado; réguas de faixa em cada exame; grades de 100 pessoas para os riscos.
+   COLOUR and TYPE: identidade da Dra. (creme, dourado, carvão), tema único claro; escala de faixas em tons suaves. Lora + Inter.
+   LAYOUT: coluna de 980px; capa, plano, áreas em folhas brancas, riscos, estilo de vida, assinatura. */
+:root{color-scheme:light;--bg:#F5F0E8;--papel:#FFFFFF;--linho:#EEE6D8;--linho-2:#E3D7C4;--ink:#1A1A1A;--ink-2:#5B5448;--ink-3:#8A8072;--ouro:#C9A84C;--ouro-esc:#8A6A1F;--bronze:#6B5422;
+  --z-ruim:#B6573F;--z-atencao:#D29A3A;--z-normal:#B8AE9C;--z-bom:#79A487;--z-otimo:#3F7A63;
+  --f-t:"Lora",Georgia,serif;--f-x:"Inter","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-x);overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:980px;margin:0 auto;padding-inline:max(16px,4vw)}
+h1,h2,h3{font-family:var(--f-t);font-weight:500;line-height:1.1;text-wrap:balance;margin:0}
+p{margin:0}
+.aviso{background:var(--ink);color:#F5F0E8;font-size:13px;text-align:center;padding:8px 16px}
+/* capa */
+.capa{background:linear-gradient(160deg,#FBF8F2 0%,var(--bg) 60%);padding-block:28px 36px;border-bottom:1px solid var(--linho-2)}
+.cab{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:28px}
+.cab img{width:46px;height:auto}
+.cab .marca{font-family:var(--f-t);font-size:18px;line-height:1.2}
+.cab .marca span{display:block;font:500 13px var(--f-x);color:var(--ouro-esc)}
+.cab .data{margin-left:auto;font-size:14px;color:var(--ink-3);text-align:right}
+.paciente h1{font-size:clamp(30px,5vw,44px)}
+.paciente p{color:var(--ink-2);margin-top:6px}
+.topo-grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:center;margin-top:26px}
+@media(max-width:720px){.topo-grid{grid-template-columns:1fr}}
+.anel{position:relative;aspect-ratio:1;max-width:300px;width:100%;margin:0 auto}
+.anel svg{width:100%;height:100%;display:block}
+.anel .meio{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.anel .meio b{font-family:var(--f-t);font-size:72px;font-weight:500;line-height:1}
+.anel .meio span{font-size:14px;color:var(--ink-3)}
+.anel .meio .sobe{margin-top:8px;font-size:14px;font-weight:600;color:var(--z-otimo);background:#E4EEE7;border-radius:999px;padding:3px 10px}
+.mapa{background:var(--papel);border-radius:18px;padding:20px 22px;box-shadow:0 1px 2px rgba(60,45,15,.06),0 16px 36px -20px rgba(60,45,15,.35)}
+.mapa h2{font-size:20px;margin-bottom:4px}
+.mapa .sub{font-size:14px;color:var(--ink-3);margin-bottom:14px}
+.linha-area{display:grid;grid-template-columns:110px minmax(0,1fr) 40px;gap:12px;align-items:center;padding:6px 0}
+.linha-area span{font-size:14px;color:var(--ink-2)}
+.linha-area b{font-family:var(--f-t);font-size:18px;font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.trilho{position:relative;height:10px;border-radius:5px;background:var(--linho)}
+.trilho i{position:absolute;inset:0 auto 0 0;border-radius:5px;background:linear-gradient(90deg,var(--ouro),var(--ouro-esc))}
+.trilho em{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink-3);border-radius:1px}
+.leg-mapa{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink-3);margin-top:10px}
+.leg-mapa i{display:inline-block;width:18px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--ouro),var(--ouro-esc));margin-right:6px;vertical-align:0}
+.leg-mapa em{display:inline-block;width:2px;height:12px;background:var(--ink-3);margin-right:6px;vertical-align:-2px}
+/* seções */
+.secao{padding-block:34px 6px}
+.secao>h2{font-size:clamp(24px,3.2vw,30px)}
+.secao>.sub{color:var(--ink-2);margin:6px 0 18px;max-width:62ch}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--linho-2)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.nav a{flex:none;font-size:14px;color:var(--ink-2);text-decoration:none;padding:7px 13px;border-radius:999px;min-height:36px;display:inline-flex;align-items:center}
+.nav a:hover{background:var(--papel);color:var(--ink)}
+/* plano */
+.metas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.metas{grid-template-columns:1fr}}
+.meta{background:var(--papel);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 2px rgba(60,45,15,.06)}
+.meta .n{width:34px;height:34px;border-radius:50%;background:var(--ouro);display:grid;place-items:center;font:600 16px var(--f-t)}
+.meta h3{font-size:20px}
+.meta p{color:var(--ink-2);font-size:15px}
+.meta .alvo{margin-top:auto;font-size:14px;background:var(--linho);border-radius:10px;padding:8px 12px;color:var(--ink)}
+/* folhas */
+.folha{background:var(--papel);border-radius:20px;padding:6px 24px 14px;box-shadow:0 1px 2px rgba(60,45,15,.05)}
+.ind{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr);gap:8px 28px;padding:18px 0;border-top:1px solid var(--linho)}
+.ind:first-child{border-top:0}
+@media(max-width:680px){.ind{grid-template-columns:1fr}}
+.ind h3{font:600 16px/1.3 var(--f-x)}
+.ind .exp{font-size:14px;color:var(--ink-2);margin-top:4px}
+.ind .val{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ind .val b{font-family:var(--f-t);font-size:30px;font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
+.ind .val small{font-size:14px;color:var(--ink-3)}
+.chip{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.c-ruim{background:#F6E2DC;color:#8E3B28}.c-atencao{background:#F8EBD3;color:#8A5A0E}.c-normal{background:#EEEAE2;color:#5B5448}.c-bom{background:#E3EEE6;color:#3B6B4C}.c-otimo{background:#D7E8DF;color:#2B5E49}
+.delta{font-size:13px;color:var(--ink-3)}
+.regua{position:relative;padding-top:6px}
+.faixas{display:flex;height:8px;border-radius:4px;overflow:hidden;gap:2px}
+.faixas span{height:100%}
+.z-ruim{background:var(--z-ruim)}.z-atencao{background:var(--z-atencao)}.z-normal{background:var(--z-normal)}.z-bom{background:var(--z-bom)}.z-otimo{background:var(--z-otimo)}
+.marca-v{position:absolute;top:0;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--papel);border:3px solid var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.marca-ant{position:absolute;top:3px;width:2px;height:14px;margin-left:-1px;background:var(--ink-3);opacity:.6}
+.escala{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-3);margin-top:6px;font-variant-numeric:tabular-nums}
+.leg-faixas{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-3);margin-bottom:14px}
+.leg-faixas i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* riscos */
+.riscos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.riscos{grid-template-columns:1fr}}
+.risco{background:var(--papel);border-radius:18px;padding:22px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center}
+@media(max-width:420px){.risco{grid-template-columns:1fr}}
+.pessoas{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.pessoas i{aspect-ratio:1;border-radius:50%;background:var(--linho-2)}
+.pessoas i.s{background:var(--z-ruim)}
+.risco h3{font-size:19px}
+.risco .grande{font-family:var(--f-t);font-size:34px;line-height:1;margin:6px 0}
+.risco p{font-size:14px;color:var(--ink-2)}
+/* estilo de vida */
+.habitos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.habitos{grid-template-columns:1fr}}
+.hab{background:var(--papel);border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.hab .t{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.hab h3{font-size:19px}
+.hab .q{font-size:13px;color:var(--ink-3)}
+.hab p{font-size:14px;color:var(--ink-2)}
+.pts{display:flex;align-items:baseline;gap:8px}
+.pts b{font-family:var(--f-t);font-size:28px;font-weight:500;line-height:1}
+.pts span{font-size:14px;color:var(--ink-3)}
+/* assinatura */
+.assina{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;background:var(--linho);border-radius:20px;padding:26px;margin-block:34px 18px}
+@media(max-width:680px){.assina{grid-template-columns:1fr}}
+.assina .linha{border-top:1px solid var(--ink-3);padding-top:10px;font-size:15px}
+.assina .linha b{font-family:var(--f-t);font-size:19px;font-weight:500;display:block}
+.assina .retorno b{font-family:var(--f-t);font-size:24px;font-weight:500;display:block}
+.assina .retorno span{font-size:14px;color:var(--ink-2)}
+footer{font-size:13px;color:var(--ink-3);padding-bottom:40px;max-width:75ch}
+@media(prefers-reduced-motion:no-preference){.anel circle.arco{transition:stroke-dashoffset 1.2s ease-out}}
+</style>
+</head>
+<body>
+<div class="aviso">Protótipo com dados fictícios. Não é um laudo real e não tem validade clínica.</div>
+
+<header class="capa">
+  <div class="wrap">
+    <div class="cab">
+      <img src="monograma.png" alt="">
+      <div class="marca">Dra. Jaqueline Galiza<span>Check-up de saúde</span></div>
+      <div class="data">Realizado em 2 de dezembro de 2026<br>Check-up anterior: 10 de junho de 2026</div>
+    </div>
+    <div class="paciente">
+      <h1>Marina Exemplo</h1>
+      <p>Feminino · 42 anos · 1,64 m</p>
+    </div>
+    <div class="topo-grid">
+      <div class="anel" aria-label="Nota de saúde 78 de 100, 7 pontos acima do check-up anterior">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="84" fill="none" stroke="#EEE6D8" stroke-width="14"/>
+          <circle cx="100" cy="100" r="84" fill="none" stroke="#B8AE9C" stroke-width="3" stroke-dasharray="1 7" transform="rotate(-90 100 100)"/>
+          <circle class="arco" id="arco" cx="100" cy="100" r="84" fill="none" stroke="url(#g)" stroke-width="14" stroke-linecap="round" stroke-dasharray="527.8" stroke-dashoffset="116.1" transform="rotate(-90 100 100)"/>
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9BE6E"/><stop offset="1" stop-color="#8A6A1F"/></linearGradient></defs>
+        </svg>
+        <div class="meio"><span>Nota de saúde</span><b id="nota">78</b><span>de 100</span><span class="sobe">+7 desde junho</span></div>
+      </div>
+      <div class="mapa">
+        <h2>Como está cada área</h2>
+        <p class="sub">De 0 a 100. Quanto mais cheia a barra, melhor.</p>
+        <div id="areas"></div>
+        <div class="leg-mapa"><span><i></i>Agora</span><span><em></em>Check-up anterior</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Seções do laudo"><div class="wrap">
+  <a href="#plano">Seu plano</a><a href="#metabolismo">Metabolismo</a><a href="#coracao">Coração</a><a href="#figado">Fígado</a><a href="#rins">Rins</a><a href="#riscos">Riscos</a><a href="#habitos">Hábitos</a>
+</div></nav>
+
+<main class="wrap">
+  <section class="secao" id="plano">
+    <h2>Seu plano para os próximos 6 meses</h2>
+    <p class="sub">As três mudanças com mais efeito para você agora, em ordem de prioridade.</p>
+    <div class="metas">
+      <article class="meta"><span class="n">1</span><h3>Mais movimento</h3><p>Você faz 120 minutos de caminhada por semana. Chegar a 150 e incluir dois treinos de força protege coração, ossos e humor.</p><span class="alvo">Meta: 150 min por semana + força 2 vezes</span></article>
+      <article class="meta"><span class="n">2</span><h3>Sono mais regular</h3><p>O questionário mostrou dificuldade leve para dormir. Horário fixo para deitar e acordar é o primeiro passo.</p><span class="alvo">Meta: mesmo horário, 7 dias por semana</span></article>
+      <article class="meta"><span class="n">3</span><h3>Colesterol LDL</h3><p>Está um pouco acima do desejável. Trocar embutidos e ultraprocessados por comida de verdade costuma ajudar.</p><span class="alvo">Meta: repetir o exame em 6 meses</span></article>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="leg-faixas" aria-label="Legenda das faixas">
+      <span><i class="z-ruim"></i>Precisa de cuidado</span><span><i class="z-atencao"></i>Atenção</span><span><i class="z-normal"></i>Normal</span><span><i class="z-bom"></i>Bom</span><span><i class="z-otimo"></i>Ótimo</span>
+      <span><i style="background:var(--ink-3);width:2px"></i>Valor anterior</span>
+    </div>
+  </section>
+  <div id="folhas"></div>
+
+  <section class="secao" id="riscos">
+    <h2>Seus riscos estimados</h2>
+    <p class="sub">Imagine 100 pessoas com os mesmos dados que você. Os pontos coloridos mostram quantas teriam o problema no período. São estimativas, não previsões.</p>
+    <div class="riscos">
+      <article class="risco"><div class="pessoas" data-n="2" aria-hidden="true"></div><div><h3>Infarto ou AVC em 10 anos</h3><p class="grande">2 em 100</p><p>Risco baixo. Calculado com idade, pressão, colesterol, diabetes e cigarro (Escore de Risco Global).</p></div></article>
+      <article class="risco"><div class="pessoas" data-n="4" aria-hidden="true"></div><div><h3>Diabetes em 10 anos</h3><p class="grande">4 em 100</p><p>Levemente elevado. Cintura e pouca atividade física pesam mais aqui (FINDRISC, 8 pontos).</p></div></article>
+    </div>
+  </section>
+
+  <section class="secao" id="habitos">
+    <h2>Hábitos e bem-estar</h2>
+    <p class="sub">Vem das suas respostas ao questionário antes da consulta.</p>
+    <div class="habitos" id="habs"></div>
+  </section>
+
+  <div class="assina">
+    <div class="retorno"><span>Próximo check-up sugerido</span><b>Junho de 2027</b><span>Repetir: perfil lipídico, hemoglobina glicada, vitamina D e questionário de sono.</span></div>
+    <div class="linha"><b>Dra. Jaqueline Galiza</b>Médica · CRM-SC nº a preencher<br><span style="color:var(--ink-3);font-size:14px">Assinatura digital ICP-Brasil</span></div>
+  </div>
+  <footer>Os cálculos de risco têm limitações e devem ser interpretados com a médica. Fórmulas usadas: IMC (OMS), TFG por CKD-EPI 2021, FIB-4, Escore de Risco Global (SBC), FINDRISC, PHQ-9, GAD-7, ISI, STOP-Bang, AUDIT-C. Protótipo com dados fictícios.</footer>
+</main>
+
+<script>
+{
+const AREAS = [["Coração",82,78],["Fígado",95,94],["Rins",96,95],["Metabolismo",74,66],["Mente",80,76],["Sono",68,62],["Alimentação",72,65],["Movimento",64,52]];
+document.getElementById("areas").innerHTML = AREAS.map(([n,v,a]) =>
+  `<div class="linha-area"><span>${n}</span><div class="trilho" role="img" aria-label="${n}: ${v} agora, ${a} antes"><i style="width:${v}%"></i><em style="left:${a}%"></em></div><b>${v}</b></div>`).join("");
+
+const NOMES = { ruim:"Precisa de cuidado", atencao:"Atenção", normal:"Normal", bom:"Bom", otimo:"Ótimo" };
+// [nome, valor, unidade, anterior, min, max, faixas [[até, classe]], explicação, valorExibido?]
+const GRUPOS = [
+  { id:"metabolismo", t:"Metabolismo", s:"Peso, gordura corporal, açúcar no sangue, vitaminas e tireoide.", itens:[
+    ["IMC",25.6,"kg/m²",26.6,16,36,[[18.5,"atencao"],[25,"bom"],[30,"atencao"],[36,"ruim"]],"Relação entre peso e altura. Ficou 1 ponto mais perto da faixa ideal."],
+    ["Gordura corporal",31.5,"%",33.8,15,45,[[21,"atencao"],[33,"bom"],[39,"atencao"],[45,"ruim"]],"Medida por bioimpedância. Caiu 2,3 pontos desde junho."],
+    ["Circunferência abdominal",84,"cm",88,64,104,[[80,"bom"],[88,"atencao"],[104,"ruim"]],"Gordura na barriga é a que mais pesa para coração e diabetes. Faltam 4 cm para a faixa ideal."],
+    ["Hemoglobina glicada",5.4,"%",5.5,4,7.5,[[5.7,"bom"],[6.5,"atencao"],[7.5,"ruim"]],"Média do açúcar no sangue dos últimos 3 meses. Normal."],
+    ["Vitamina D",24,"ng/mL",19,0,80,[[20,"ruim"],[30,"normal"],[60,"bom"],[80,"atencao"]],"Subiu e saiu da faixa baixa. Sol pela manhã ajuda a manter."],
+    ["TSH (tireoide)",1.9,"mUI/L",2.1,0,8,[[0.4,"atencao"],[4,"bom"],[8,"atencao"]],"A tireoide regula o ritmo do metabolismo. Funcionando bem."]
+  ]},
+  { id:"coracao", t:"Coração e vasos", s:"Pressão, colesterol e preparo físico.", itens:[
+    ["Pressão arterial",118,"mmHg",122,90,170,[[120,"otimo"],[130,"normal"],[140,"atencao"],[170,"ruim"]],"Média de duas medidas na consulta. Ótima.","118/76"],
+    ["Colesterol LDL",132,"mg/dL",138,50,200,[[100,"otimo"],[130,"bom"],[160,"atencao"],[200,"ruim"]],"O colesterol que se acumula nas artérias. Melhorou, mas ainda está um pouco acima do desejável para você."],
+    ["Colesterol HDL",58,"mg/dL",55,20,100,[[40,"ruim"],[50,"normal"],[60,"bom"],[100,"otimo"]],"O colesterol que protege. Bom."],
+    ["Triglicerídeos",98,"mg/dL",112,30,300,[[150,"bom"],[200,"atencao"],[300,"ruim"]],"Gordura no sangue, ligada a açúcar e álcool. Normal."],
+    ["Capacidade cardiorrespiratória",31,"mL/kg/min",28,15,45,[[25,"ruim"],[30,"normal"],[35,"bom"],[45,"otimo"]],"Estimada pelo questionário de atividade física. Quanto maior, mais fôlego e mais anos de vida com saúde."]
+  ]},
+  { id:"figado", t:"Fígado", s:"Enzimas do fígado e risco de cicatriz (fibrose).", itens:[
+    ["TGP (ALT)",26,"U/L",29,0,130,[[33,"bom"],[66,"atencao"],[130,"ruim"]],"Enzima que sobe quando o fígado está inflamado. Normal."],
+    ["GGT",18,"U/L",21,0,120,[[38,"bom"],[76,"atencao"],[120,"ruim"]],"Sensível a álcool e gordura no fígado. Normal."],
+    ["FIB-4",0.82,"",0.85,0,4,[[1.3,"bom"],[2.67,"atencao"],[4,"ruim"]],"Cálculo com idade, enzimas e plaquetas que estima cicatriz no fígado. Risco baixo."]
+  ]},
+  { id:"rins", t:"Rins", s:"Quanto os rins conseguem filtrar o sangue.", itens:[
+    ["Função dos rins (TFG)",96,"mL/min/1,73m²",95,30,130,[[60,"ruim"],[90,"atencao"],[130,"bom"]],"Calculada pela creatinina (0,78 mg/dL), idade e sexo, pela equação CKD-EPI 2021. Normal."]
+  ]}
+];
+const regua = (v, ant, min, max, fx) => {
+  let ini = min; const pct = (x) => Math.max(0, Math.min(100, (x - min) / (max - min) * 100));
+  const seg = fx.map(([ate, c]) => { const w = pct(ate) - pct(ini); ini = ate; return `<span class="z-${c}" style="width:${w}%"></span>`; }).join("");
+  return `<div class="regua"><div class="faixas">${seg}</div><span class="marca-ant" style="left:${pct(ant)}%"></span><span class="marca-v" style="left:${pct(v)}%"></span></div>`;
+};
+const classe = (v, fx) => (fx.find(([ate]) => v <= ate) || fx[fx.length - 1])[1];
+const fmt = (n) => String(n).replace(".", ",");
+document.getElementById("folhas").innerHTML = GRUPOS.map((g) => `
+  <section class="secao" id="${g.id}">
+    <h2>${g.t}</h2><p class="sub">${g.s}</p>
+    <div class="folha">${g.itens.map(([n,v,u,ant,min,max,fx,exp,mostra]) => { const c = classe(v, fx); const d = +(v - ant).toFixed(2); return `
+      <div class="ind">
+        <div><h3>${n}</h3><p class="exp">${exp}</p></div>
+        <div>
+          <div class="val"><b>${mostra || fmt(v)}</b>${u ? `<small>${u}</small>` : ""}<span class="chip c-${c}">${NOMES[c]}</span><span class="delta">antes: ${fmt(ant)}${d ? ` (${d > 0 ? "+" : "−"}${fmt(Math.abs(d))})` : ""}</span></div>
+          ${regua(v, ant, min, max, fx)}
+          <div class="escala"><span>${fmt(min)}</span><span>${fmt(max)}</span></div>
+        </div>
+      </div>`; }).join("")}</div>
+  </section>`).join("");
+
+document.querySelectorAll(".pessoas").forEach((el) => { const n = +el.dataset.n; el.innerHTML = Array.from({ length: 100 }, (_, i) => `<i class="${i < n ? "s" : ""}"></i>`).join(""); });
+
+const HABS = [
+  ["Humor","PHQ-9",4,27,"bom","Mínimo","Sem sinais de depressão."],
+  ["Ansiedade","GAD-7",6,21,"atencao","Leve","Ansiedade leve. Atividade física e sono regular ajudam; conversamos no retorno."],
+  ["Sono","Índice de Gravidade da Insônia",9,28,"atencao","Leve","Dificuldade leve para dormir. É a meta 2 do seu plano."],
+  ["Apneia do sono","STOP-Bang",1,8,"bom","Risco baixo","Sem sinais de apneia."],
+  ["Álcool","AUDIT-C",2,12,"bom","Sem risco","Consumo dentro do limite de baixo risco."],
+  ["Alimentação","Escala do Guia Alimentar",72,100,"bom","Boa","Muita comida de verdade. O próximo passo é reduzir ultraprocessados."]
+];
+document.getElementById("habs").innerHTML = HABS.map(([t,q,v,max,c,rot,p]) => `
+  <article class="hab"><div class="t"><h3>${t}</h3><span class="q">${q}</span></div>
+    <div class="pts"><b>${v}</b><span>de ${max}</span><span class="chip c-${c}">${rot}</span></div>
+    <div class="trilho" style="height:8px"><i style="width:${v / max * 100}%;background:var(--z-${c})"></i></div>
+    <p>${p}</p></article>`).join("") + `
+  <article class="hab"><div class="t"><h3>Atividade física</h3><span class="q">IPAQ curto</span></div>
+    <div class="pts"><b>120</b><span>de 150 min por semana</span><span class="chip c-atencao">Quase lá</span></div>
+    <div class="trilho" style="height:8px"><i style="width:80%;background:var(--z-atencao)"></i></div>
+    <p>Força: 1 vez por semana (meta: 2). Equilíbrio: 28 segundos em uma perna.</p></article>
+  <article class="hab"><div class="t"><h3>Força da mão</h3><span class="q">Dinamômetro</span></div>
+    <div class="pts"><b>29</b><span>kgf</span><span class="chip c-bom">Acima da média</span></div>
+    <div class="trilho" style="height:8px"><i style="width:72%;background:var(--z-bom)"></i></div>
+    <p>Força está ligada a mais autonomia e longevidade. Não fuma.</p></article>`;
+
+}
+</script>
+</body>
+</html>
