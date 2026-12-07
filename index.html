@@ -109,7 +109,7 @@ main {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 6;
   background: var(--branco);
   border-top: 1px solid var(--fio);
-  display: grid; grid-template-columns: repeat(6, 1fr);
+  display: grid; grid-template-columns: repeat(7, 1fr);
   padding-bottom: env(safe-area-inset-bottom, 0px);
   padding-left: env(safe-area-inset-left, 0px);
   padding-right: env(safe-area-inset-right, 0px);
@@ -187,6 +187,7 @@ main {
   background: transparent; color: var(--carvao); font-weight: 500; letter-spacing: .03em;
   min-height: 44px; transition: background .15s;
 }
+.btn { text-decoration: none; }
 .btn:hover { background: var(--dourado-claro); }
 .btn.primario { background: var(--dourado); }
 .btn.primario:hover { background: #BE9C3F; }
@@ -545,6 +546,36 @@ h1 { font-size: clamp(28px, 4.6vw, 38px); }
 .etapa:first-child { border-left: 0; }
 .etapa.ativa { background: var(--dourado-claro); }
 @media (max-width: 560px) { .etapa:nth-child(4) { border-left: 0; } .etapa:nth-child(n+4) { border-top: 1px solid var(--linho-2); } }
+
+/* ---------- Check-up ---------- */
+.ck-hero { display:grid; grid-template-columns: 1.1fr 1fr; gap:22px; align-items:center; }
+.ck-mini { background:#fff; border-radius:12px; padding:14px; border:1px solid #DDE3E9; font-family:"Nunito Sans",system-ui,sans-serif; color:#34404B; }
+.ck-mini b { font-weight:800; }
+.ck-linha { display:flex; align-items:center; gap:8px; padding:7px 9px; border:1px solid #DDE3E9; border-radius:7px; margin-top:6px; font-size:13px; }
+.ck-linha span:first-child { flex:1; font-weight:700; }
+.ck-selo { color:#fff; font-weight:800; font-size:12.5px; padding:2px 8px; border-radius:5px; min-width:48px; text-align:center; }
+.ck-leg { display:flex; gap:4px; flex-wrap:wrap; margin-top:10px; }
+.ck-leg span { color:#fff; font-size:10px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; padding:2px 6px; border-radius:4px; }
+.ck-passos { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; }
+.ck-passo { background:var(--branco); border-radius:14px; padding:16px 16px 14px; box-shadow:0 1px 2px rgba(60,45,15,.06); display:flex; flex-direction:column; gap:6px; }
+.ck-passo .n { width:28px; height:28px; border-radius:50%; background:var(--dourado); color:#fff; display:grid; place-items:center; font-weight:600; font-size:14px; }
+.ck-passo h3 { font-size:17px; margin:0; }
+.ck-passo p { font-size:14px; color:var(--texto-2); margin:0; }
+.ck-st { align-self:flex-start; font-size:11.5px; letter-spacing:.04em; padding:3px 9px; border-radius:99px; margin-top:auto; }
+.ck-st.pronto { background:#E3F4EC; color:#17734F; }
+.ck-st.prot { background:#F6EBCB; color:#8A6A14; }
+.ck-st.falta { background:#EEF0F2; color:#5E6873; }
+.ck-lista { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+.ck-lista li { background:var(--branco); border-radius:12px; padding:12px 14px; display:flex; gap:12px; align-items:flex-start; font-size:14.5px; box-shadow:0 1px 2px rgba(60,45,15,.06); }
+.ck-lista li b { display:block; font-weight:600; color:var(--carvao); }
+.ck-lista li span.t { color:var(--texto-2); font-size:13.5px; }
+.ck-caixa { flex:none; width:20px; height:20px; border-radius:6px; border:1.5px solid var(--fio); margin-top:2px; }
+.ck-caixa.ok { background:var(--dourado); border-color:var(--dourado); }
+.ck-melhorias { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; }
+.ck-melhorias .cartao h3 { font-size:17px; margin:0 0 4px; }
+.ck-melhorias .cartao p { font-size:14px; color:var(--texto-2); margin:0; }
+@media (max-width: 860px) { .ck-hero, .ck-melhorias { grid-template-columns:1fr; } .ck-passos { grid-template-columns:1fr 1fr; } }
+@media (max-width: 520px) { .ck-passos { grid-template-columns:1fr; } .aba { font-size:10.5px; letter-spacing:0; } }
 </style>
 
 <div class="app">
@@ -670,6 +701,7 @@ h1 { font-size: clamp(28px, 4.6vw, 38px); }
     aprovar: '<svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 3.5C19 16.5 12 21 12 21z"/><path d="m9 12 2 2 4-4"/></svg>',
     agenda: '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',
     conteudo: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>',
+    checkup: '<svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 13h2l1.2-2.5 1.6 5 1.2-2.5h1"/></svg>',
     equipe: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M15 14.2c2.6-.4 4.9 1 5.5 4.3"/></svg>',
     gravar: '<svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><circle cx="12" cy="11" r="2.5"/><path d="M11 18h2"/></svg>',
     check: '<svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg>',
@@ -682,7 +714,8 @@ h1 { font-size: clamp(28px, 4.6vw, 38px); }
     { id: "agenda", nome: "Agenda" },
     { id: "conteudo", nome: "Conteúdo" },
     { id: "gravar", nome: "Gravar" },
-    { id: "equipe", nome: "Equipe" }
+    { id: "equipe", nome: "Equipe" },
+    { id: "checkup", nome: "Check-up" }
   ];
   const STATUS = {
     ideia:      { nome: "Ideia",                classe: "neutro" },
@@ -1277,11 +1310,82 @@ h1 { font-size: clamp(28px, 4.6vw, 38px); }
     `;
   }
 
+
+  /* ---------- Check-up ---------- */
+  const LAUDO_URL = "https://evanbc298.github.io/medora-painel/laudo/";
+  const CK_PASSOS = [
+    { t: "Questionário antes da consulta", d: "O paciente responde pelo celular: humor, sono, alimentação, álcool, atividade física.", st: "falta" },
+    { t: "Exames anexados", d: "Você ou o paciente anexa o PDF do laboratório. O sistema lê cada valor e pede a sua conferência.", st: "falta" },
+    { t: "Roteiro da consulta", d: "Uma tela mostra o que já está alterado e o que falta medir: pressão, cintura, peso, força da mão.", st: "falta" },
+    { t: "Cálculos automáticos", d: "Função dos rins, fígado, risco cardiovascular e de diabetes calculados na hora, com fórmula validada.", st: "falta" },
+    { t: "Você revisa e assina", d: "O sistema escreve um rascunho das explicações e do plano. Você ajusta e assina com certificado digital.", st: "falta" },
+    { t: "Laudo para o paciente", d: "Laudo visual, com cores, símbolos e o plano de 3 metas, entregue por link seguro ou PDF.", st: "prot" }
+  ];
+  const CK_ST = { pronto: "Pronto", prot: "Protótipo pronto", falta: "A construir" };
+  const CK_FALTA = [
+    { ok: true, t: "Modelo visual do laudo", d: "Aprovado na versão com cores e símbolos." },
+    { ok: false, t: "CRM-SC ativo", d: "Sem ele, nenhum laudo pode ser emitido." },
+    { ok: false, t: "Local de atendimento próprio", d: "Consultório ou sala alugada. Pacientes do PS e da UBS não entram aqui." },
+    { ok: false, t: "Certificado digital ICP-Brasil", d: "Para assinar o laudo com validade (e-CPF ou certificado em nuvem)." },
+    { ok: false, t: "Sistema seguro para dados de pacientes", d: "Prontuário certificado SBIS ou sistema próprio com login, criptografia e registro de acesso. Dados de saúde não ficam neste painel." },
+    { ok: false, t: "Equipamentos da consulta", d: "Balança de bioimpedância, fita métrica, aparelho de pressão validado e dinamômetro de mão." },
+    { ok: false, t: "Termo de consentimento (LGPD)", d: "O paciente autoriza o uso dos dados para gerar o laudo." }
+  ];
+  const CK_MELHORIAS = [
+    { t: "Leitura automática dos exames", d: "Você anexa o PDF do laboratório e os valores aparecem preenchidos. Você só confere." },
+    { t: "Faixas por idade e sexo", d: "As cores de cada exame mudam conforme o perfil do paciente, com a fonte de cada faixa registrada." },
+    { t: "Toque para entender", d: "No celular, o paciente toca num exame e vê uma explicação curta, escrita e revisada por você." },
+    { t: "Evolução entre check-ups", d: "Cada novo check-up mostra o que melhorou desde o anterior, com a nota de saúde e o gráfico em teia." },
+    { t: "Lembrete do próximo check-up", d: "Aviso automático para o paciente em 6 meses, com o pedido de exames já pronto para você revisar." },
+    { t: "PDF para imprimir e WhatsApp", d: "Além do link seguro, um PDF de 4 páginas com o mesmo visual, assinado digitalmente." }
+  ];
+  function telaCheckup() {
+    const cor = { r: "#E5484D", a: "#F28C28", n: "#3E4A57", b: "#22B07D", o: "#2D7FD3" };
+    const mini = [["Colesterol LDL", "132", cor.a], ["Pressão arterial", "118/76", cor.o], ["Açúcar (HbA1c)", "5,4", cor.b], ["Vitamina D", "24", cor.n]]
+      .map(([n, v, c]) => `<div class="ck-linha"><span>${n}</span><span class="ck-selo" style="background:${c}">${v}</span></div>`).join("");
+    return `
+      <div class="cabecalho">
+        <span class="rotulo">Check-up de saúde</span>
+        <h1>O laudo que o seu paciente leva para casa</h1>
+        <p>Exames, medidas e questionários viram um laudo visual, com cores, símbolos e um plano de 3 metas. O modelo está pronto. A estrutura de atendimento vem a seguir.</p>
+      </div>
+      <section class="secao">
+        <article class="cartao ck-hero">
+          <div>
+            <span class="rotulo">Modelo do laudo · paciente fictícia</span>
+            <h2 style="margin:6px 0 8px">4 páginas, pensado para o celular</h2>
+            <p class="missao" style="color:var(--texto-2)">Indicadores com mapa do corpo, estilo de vida, riscos e força física, perfil de saúde com nota e evolução.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+              <a class="btn primario" href="${LAUDO_URL}" target="_blank" rel="noopener">Abrir o laudo de exemplo</a>
+            </div>
+          </div>
+          <div class="ck-mini" aria-hidden="true">
+            <b>Indicadores de saúde</b>${mini}
+            <div class="ck-leg"><span style="background:${cor.r}">Ruim</span><span style="background:${cor.a}">Atenção</span><span style="background:${cor.n}">Normal</span><span style="background:${cor.b}">Bom</span><span style="background:${cor.o}">Ótimo</span></div>
+          </div>
+        </article>
+      </section>
+      <section class="secao">
+        <header><h2>Como o sistema vai te ajudar no atendimento</h2><span class="rotulo">6 etapas</span></header>
+        <div class="ck-passos">${CK_PASSOS.map((p, i) => `<div class="ck-passo"><span class="n">${i + 1}</span><h3>${p.t}</h3><p>${p.d}</p><span class="ck-st ${p.st}">${CK_ST[p.st]}</span></div>`).join("")}</div>
+      </section>
+      <section class="secao">
+        <header><h2>O que falta para atender de verdade</h2><span class="rotulo">${CK_FALTA.filter((f) => f.ok).length} de ${CK_FALTA.length}</span></header>
+        <ul class="ck-lista">${CK_FALTA.map((f) => `<li><span class="ck-caixa ${f.ok ? "ok" : ""}"></span><div><b>${f.t}</b><span class="t">${f.d}</span></div></li>`).join("")}</ul>
+      </section>
+      <section class="secao">
+        <header><h2>Próximas melhorias</h2></header>
+        <div class="ck-melhorias">${CK_MELHORIAS.map((m) => `<article class="cartao"><h3>${m.t}</h3><p>${m.d}</p></article>`).join("")}</div>
+      </section>
+      <div class="faixa" style="margin-top:22px">${ICONES.escudo}<p><strong>Dados de pacientes não entram neste painel.</strong> Ele é para marketing. Exames e laudos reais vão ficar num sistema separado e seguro, dentro da LGPD.</p></div>
+    `;
+  }
+
   /* ---------- Render ---------- */
   function render() {
     desenharNav();
     const r = rotaAtual();
-    const telas = { inicio: telaInicio, aprovar: telaAprovar, agenda: telaAgenda, conteudo: telaConteudo, gravar: telaGravar, equipe: telaEquipe };
+    const telas = { inicio: telaInicio, aprovar: telaAprovar, agenda: telaAgenda, conteudo: telaConteudo, gravar: telaGravar, equipe: telaEquipe, checkup: telaCheckup };
     const caixa = $("#conteudo");
     const abertos = new Set([...caixa.querySelectorAll("details[open][data-k]")].map((d) => d.dataset.k));
     caixa.innerHTML = telas[r]();
