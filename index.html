@@ -1379,8 +1379,8 @@ strong, b { font-weight: 800; }
     { t: "Questionário antes da consulta", d: "O paciente responde pelo celular: humor, sono, alimentação, álcool, atividade física.", st: "falta" },
     { t: "Exames anexados", d: "Você ou o paciente anexa o PDF do laboratório. O sistema lê cada valor e pede a sua conferência.", st: "falta" },
     { t: "Roteiro da consulta", d: "Uma tela mostra o que já está alterado e o que falta medir: pressão, cintura, peso, força da mão.", st: "falta" },
-    { t: "Cálculos automáticos", d: "Função dos rins, fígado, risco cardiovascular e de diabetes calculados na hora, com fórmula validada.", st: "falta" },
-    { t: "Você revisa e assina", d: "O sistema escreve um rascunho das explicações e do plano. Você ajusta e assina com certificado digital.", st: "falta" },
+    { t: "Cálculos automáticos", d: "Função dos rins (CKD-EPI 2021), fígado (FIB-4), não-HDL, risco de diabetes (FINDRISC) e cores pelas diretrizes de 2025.", st: "prot" },
+    { t: "Você revisa e assina", d: "Você escreve as 3 metas e as recomendações, confere e salva em PDF. A assinatura digital vem com o certificado ICP-Brasil.", st: "prot" },
     { t: "Laudo para o paciente", d: "Laudo visual, com cores, símbolos e o plano de 3 metas, entregue por link seguro ou PDF.", st: "prot" }
   ];
   const CK_ST = { pronto: "Pronto", prot: "Protótipo pronto", falta: "A construir" };
@@ -1418,7 +1418,8 @@ strong, b { font-weight: 800; }
             <h2 style="margin:6px 0 8px">4 páginas, pensado para o celular</h2>
             <p class="missao" style="color:var(--texto-2)">Indicadores com mapa do corpo, estilo de vida, riscos e força física, perfil de saúde com nota e evolução.</p>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
-              <a class="btn primario" href="${LAUDO_URL}" target="_blank" rel="noopener">Abrir o laudo de exemplo</a>
+              <a class="btn primario" href="checkup.html" target="_blank" rel="noopener">Gerar um laudo (teste)</a>
+              <a class="btn discreto" href="${LAUDO_URL}" target="_blank" rel="noopener">Ver laudo de exemplo</a>
             </div>
           </div>
           <div class="ck-mini" aria-hidden="true">
