@@ -9,347 +9,311 @@
 <link rel="icon" href="monograma.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{
-  --ouro:#C9A84C; --ouro-esc:#9A7B2A; --ouro-claro:#F3E9CC;
-  --creme:#FBF8F2; --creme-2:#F5F0E8; --tinta:#2E2A24; --tinta-2:#5E574C; --tinta-3:#8A8275; --fio:#E8E0D0;
-  --ruim:#E5484D; --atencao:#F28C28; --normal:#3E4A57; --bom:#22B07D; --otimo:#2D7FD3;
+  --creme:#FBF7EF; --superficie:#F3ECDF; --branco:#FFFFFF; --linha:#DCD2C1; --linha-2:#E9E1D3;
+  --grafite:#2A2B2F; --t2:#5B5A57; --t3:#8A857C;
+  --ouro:#C9A84C; --ouro-esc:#8F6E22; --ouro-claro:#F3E9CC;
+  --ideal:#4F8A6B; --limite:#C98A2B; --fora:#B5533C;
+  --serif:"Fraunces",Georgia,serif; --sans:"Nunito Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;font-family:"Nunito Sans",system-ui,sans-serif;color:var(--tinta);background:var(--creme);line-height:1.55;font-size:16.5px}
+body{margin:0;font-family:var(--sans);color:var(--grafite);background:var(--creme);line-height:1.6;font-size:16.5px}
 a{color:inherit}
 img{max-width:100%;display:block}
-.cont{max-width:1160px;margin:0 auto;padding:0 24px}
-.rot{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ouro-esc)}
+.cont{max-width:1200px;margin:0 auto;padding:0 28px}
+.rot{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ouro-esc)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;margin:0;font-variation-settings:"opsz" 72}
+h1{font-size:clamp(42px,6vw,72px);line-height:1.02}
+h2{font-size:clamp(32px,4vw,52px);line-height:1.06}
+h3{font-size:24px;line-height:1.2}
+em.it{font-style:italic;font-weight:300;color:var(--ouro-esc)}
 
-/* Topo */
-header.topo{position:sticky;top:0;z-index:20;background:rgba(251,248,242,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
-header.topo.rolou{border-bottom-color:var(--fio)}
-.topo .cont{display:flex;align-items:center;gap:28px;height:72px}
+/* Cabeçalho em cápsula */
+.cap-wrap{position:sticky;top:14px;z-index:30;padding:0 16px}
+.capsula{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:22px;padding:8px 8px 8px 18px;border-radius:999px;background:rgba(251,247,239,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(220,210,193,.9)}
 .marca{display:flex;align-items:center;gap:10px;text-decoration:none}
-.marca img{width:38px;height:38px;object-fit:contain}
-.marca b{font-weight:800;font-size:17px;line-height:1.1;display:block}
-.marca span{font-size:12px;color:var(--tinta-3);font-weight:600}
-nav.menu{display:flex;gap:26px;margin-left:auto}
-nav.menu a{text-decoration:none;font-weight:600;font-size:15px;color:var(--tinta-2)}
-nav.menu a:hover{color:var(--tinta)}
-.cadeado{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--tinta);background:var(--tinta);color:#fff;border-radius:99px;padding:9px 16px;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer}
+.marca img{width:30px;height:30px;object-fit:contain}
+.marca b{font-family:var(--serif);font-weight:400;font-size:19px;letter-spacing:-.01em}
+.menu{display:flex;gap:26px;margin:0 auto}
+.menu a{text-decoration:none;font-size:15px;color:var(--t2);font-weight:600}
+.menu a:hover{color:var(--grafite)}
+.cadeado{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--grafite);background:var(--grafite);color:#fff;border-radius:999px;padding:10px 18px;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;transition:background .2s}
 .cadeado:hover{background:#000}
-.cadeado svg{width:16px;height:16px}
+.cadeado svg{width:15px;height:15px}
 
-/* Botões */
-.btn{display:inline-flex;align-items:center;gap:10px;border-radius:99px;padding:15px 26px;font-weight:800;font-size:16px;text-decoration:none;border:1.5px solid transparent;transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-1px)}
-.btn.ouro{background:linear-gradient(135deg,#D4B45A,#B8952F);color:#fff;box-shadow:0 10px 24px -10px rgba(154,123,42,.7)}
-.btn.linha{border-color:var(--fio);background:#fff;color:var(--tinta)}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:15px 26px;font-weight:700;font-size:16px;text-decoration:none;border:1px solid transparent;transition:background .2s,border-color .2s}
+.btn.ouro{background:var(--ouro);color:var(--grafite)}
+.btn.ouro:hover{background:#BE9C3F}
+.btn.linha{border-color:var(--linha);background:transparent}
+.btn.linha:hover{border-color:var(--grafite)}
 
 /* Hero */
-.hero{position:relative;overflow:hidden;padding:64px 0 90px;background:radial-gradient(900px 500px at 85% 20%,#F6EDD3 0%,transparent 60%),radial-gradient(700px 400px at 0% 100%,#F1ECE2 0%,transparent 60%)}
-.hero .cont{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
-.hero h1{font-size:clamp(38px,5.2vw,62px);line-height:1.04;letter-spacing:-.025em;font-weight:900;margin:16px 0 20px}
-.hero h1 em{font-style:normal;background:linear-gradient(135deg,#C9A84C,#9A7B2A);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.lead{font-size:18.5px;color:var(--tinta-2);max-width:34em;margin:0 0 28px}
-.assinatura{display:flex;align-items:center;gap:12px;margin:0 0 22px}
-.assinatura .foto{width:46px;height:46px;border-radius:50%;background:var(--ouro-claro);display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.assinatura .foto img{width:30px}
-.assinatura b{display:block;font-size:15.5px}
-.assinatura span{font-size:13.5px;color:var(--tinta-3)}
+.hero{padding:70px 0 90px}
+.hero .cont{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+.hero h1{margin:18px 0 22px}
+.hero .lead{font-size:19px;color:var(--t2);max-width:32em;margin:0 0 30px}
 .acoes{display:flex;gap:12px;flex-wrap:wrap}
-.selos{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px;font-size:14px;color:var(--tinta-2);font-weight:600}
-.selos span{display:flex;align-items:center;gap:7px}
-.selos i{width:20px;height:20px;border-radius:50%;background:#E3F4EC;color:var(--bom);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:900}
+.dados{display:grid;grid-template-columns:repeat(3,1fr);margin-top:46px;border-top:1px solid var(--linha);padding-top:20px}
+.dados div{padding:0 18px;border-left:1px solid var(--linha)}
+.dados div:first-child{padding-left:0;border-left:0}
+.dados b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15}
+.dados span{font-size:13.5px;color:var(--t3)}
 
-/* Mockup do hero */
-.palco{position:relative;height:520px}
-.card{position:absolute;background:#fff;border-radius:18px;box-shadow:0 30px 60px -25px rgba(70,55,20,.35),0 2px 6px rgba(0,0,0,.05);border:1px solid #F0EADF}
-.laudo{left:0;top:20px;width:305px;z-index:2;padding:18px 18px 20px}
-.laudo .bar-topo{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--tinta-3);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
-.laudo .bar-topo i{width:8px;height:8px;border-radius:50%;background:#E8E0D0}
-.laudo h4{margin:0;font-size:17px}
-.laudo .sub{font-size:12.5px;color:var(--tinta-3)}
-.laudo .chip{float:right;background:#FFF1E2;color:#B5620F;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:99px;margin-top:-34px}
-.nota{margin:14px 0 6px;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--tinta-3)}
-.trilho{position:relative;height:10px;border-radius:99px;background:linear-gradient(90deg,#E5484D,#F28C28 45%,#F5C542 60%,#22B07D 80%,#2D7FD3)}
-.trilho b{position:absolute;left:78%;top:50%;transform:translate(-50%,-50%);background:#fff;border:2.5px solid var(--otimo);color:var(--otimo);border-radius:99px;padding:0 10px;font-size:14px}
-.linha-ind{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:13px;font-weight:700}
-.linha-ind span:first-child{width:96px}
-.linha-ind .t{flex:1;height:6px;background:#F1ECE2;border-radius:99px;overflow:hidden}
-.linha-ind .t i{display:block;height:100%;border-radius:99px}
-.linha-ind b{width:38px;text-align:right;font-size:12.5px}
-.post{right:0;top:60px;width:200px;padding:10px}
-.post .img{height:190px;border-radius:12px;background:linear-gradient(160deg,#F5F0E8,#EADFC6);display:flex;flex-direction:column;justify-content:flex-end;padding:14px;position:relative;overflow:hidden}
-.post .img img{position:absolute;top:12px;left:12px;width:30px;opacity:.9}
-.post .img b{font-size:16px;line-height:1.15;color:var(--tinta)}
-.post .rod{display:flex;justify-content:space-between;font-size:12px;color:var(--tinta-3);padding:8px 4px 2px;font-weight:700}
-.toast{right:0;bottom:40px;padding:12px 16px;display:flex;gap:10px;align-items:center;width:260px}
-.toast .ic{width:34px;height:34px;border-radius:10px;background:#E3F4EC;display:grid;place-items:center;color:var(--bom);font-weight:900}
-.toast b{display:block;font-size:13.5px}
-.toast span{font-size:12px;color:var(--tinta-3)}
-.mini{left:20px;bottom:70px;padding:12px 14px;display:flex;gap:10px;align-items:center}
-.mini .ic{width:34px;height:34px;border-radius:50%;background:var(--ouro-claro);display:grid;place-items:center}
-.mini .ic img{width:20px}
-.mini b{display:block;font-size:13.5px}
-.mini span{font-size:12px;color:var(--tinta-3)}
-.flutua{animation:flutua 7s ease-in-out infinite}
-.flutua.d2{animation-delay:-2.5s}.flutua.d3{animation-delay:-5s}
-@keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-@media (prefers-reduced-motion:reduce){.flutua{animation:none}html{scroll-behavior:auto}}
+.retrato{position:relative;aspect-ratio:4/5;border-radius:32px;overflow:hidden;background:radial-gradient(120% 80% at 30% 20%,#F6EBCF 0%,#E8D7AE 55%,#D9C190 100%)}
+.retrato .mono{position:absolute;inset:0;display:grid;place-items:center}
+.retrato .mono img{width:38%;opacity:.55;mix-blend-mode:multiply}
+.retrato .leg{position:absolute;top:18px;left:20px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(42,43,47,.55)}
+.vidro{position:absolute;left:18px;right:18px;bottom:18px;background:rgba(255,253,248,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.7);border-radius:20px;padding:16px 18px 6px}
+.vidro .rot{color:var(--t3)}
+.passo{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(220,210,193,.8)}
+.passo:first-of-type{border-top:0;margin-top:6px}
+.passo svg{width:22px;height:22px;flex:none;stroke:var(--grafite);fill:none;stroke-width:1.5}
+.passo div{flex:1;min-width:0}
+.passo small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--t3)}
+.passo b{font-weight:700;font-size:15px}
+.passo i{font-style:normal;color:var(--t3);font-size:18px}
 
 /* Seções */
-section.sec{padding:90px 0}
-section.sec.branco{background:#fff}
-.titulo-sec{max-width:640px;margin:0 0 42px}
-.titulo-sec h2{font-size:clamp(30px,3.6vw,42px);line-height:1.1;letter-spacing:-.02em;font-weight:900;margin:12px 0 12px}
-.titulo-sec p{color:var(--tinta-2);margin:0;font-size:17.5px}
-.centro{text-align:center;margin-left:auto;margin-right:auto}
+section.sec{padding:100px 0;border-top:1px solid var(--linha-2)}
+.tit{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:54px}
+.tit p{color:var(--t2);margin:0;font-size:17.5px;max-width:34em}
+.tit .rot{display:block;margin-bottom:16px}
 
-.sobre{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
-.retrato{aspect-ratio:4/5;border-radius:26px;background:linear-gradient(160deg,#F5F0E8,#E9DCBA);display:grid;place-items:center;position:relative;overflow:hidden}
-.retrato img{width:46%;opacity:.95}
-.retrato small{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-size:12.5px;color:var(--tinta-3);font-weight:700}
-.sobre p{color:var(--tinta-2);font-size:17.5px;margin:0 0 16px}
-.fatos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
-.fatos div{background:var(--creme);border:1px solid var(--fio);border-radius:14px;padding:14px}
-.fatos b{display:block;font-size:15px}
-.fatos span{font-size:13.5px;color:var(--tinta-3)}
+.sobre{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
+.sobre p{color:var(--t2);font-size:18px;margin:0 0 18px}
+.sobre .assin{font-family:var(--serif);font-style:italic;font-weight:300;font-size:26px;color:var(--ouro-esc);margin-top:24px}
+.sobre .ficha{border-top:1px solid var(--linha)}
+.sobre .ficha > div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--linha)}
+.sobre .ficha > div > span{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--t3)}
+.sobre .ficha b{font-weight:700;text-align:right}
 
-.grade4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.pilar{background:#fff;border:1px solid var(--fio);border-radius:20px;padding:24px 22px;transition:transform .2s,box-shadow .2s}
-.pilar:hover{transform:translateY(-3px);box-shadow:0 20px 40px -24px rgba(70,55,20,.35)}
-.pilar .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;margin-bottom:16px}
-.pilar h3{margin:0 0 6px;font-size:19px}
-.pilar p{margin:0;color:var(--tinta-2);font-size:15px}
+.colunas{display:grid;grid-template-columns:repeat(4,1fr)}
+.colunas article{padding:0 26px 6px;border-left:1px solid var(--linha)}
+.colunas article:first-child{padding-left:0;border-left:0}
+.colunas .n{font-family:var(--mono);font-size:13px;color:var(--ouro-esc)}
+.colunas h3{margin:12px 0 10px}
+.colunas p{margin:0;color:var(--t2);font-size:15.5px}
 
-.checkup{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.checkup ul{list-style:none;padding:0;margin:22px 0 28px}
-.checkup li{display:flex;gap:12px;margin-top:14px;font-size:16.5px;color:var(--tinta-2)}
-.checkup li b{color:var(--tinta)}
-.checkup li i{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:900;font-size:13px}
-.embreve{display:inline-flex;align-items:center;gap:8px;background:var(--ouro-claro);color:var(--ouro-esc);font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:99px}
-.janela{background:#fff;border-radius:22px;border:1px solid var(--fio);box-shadow:0 40px 80px -40px rgba(70,55,20,.45);overflow:hidden}
-.janela .barra{display:flex;gap:6px;padding:12px 14px;border-bottom:1px solid var(--fio);background:#FDFBF7}
-.janela .barra i{width:10px;height:10px;border-radius:50%;background:#E8E0D0}
-.janela .corpo{padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ind{border:1px solid #E8EDF1;border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700}
-.ind span{flex:1}
-.ind b{color:#fff;font-size:12.5px;padding:2px 8px;border-radius:5px;min-width:44px;text-align:center}
-.janela .leg{grid-column:1/-1;display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
-.janela .leg span{color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:4px}
+.checkup{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.selo-breve{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--linha);border-radius:999px;padding:5px 12px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ouro-esc)}
+.selo-breve::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ouro)}
+.etapas{margin:32px 0 34px;border-top:1px solid var(--linha)}
+.etapas > div{display:grid;grid-template-columns:54px 1fr;gap:10px;padding:18px 0;border-bottom:1px solid var(--linha)}
+.etapas span{font-family:var(--mono);font-size:13px;color:var(--ouro-esc);padding-top:3px}
+.etapas b{display:block;font-weight:700;font-size:16.5px}
+.etapas p{margin:2px 0 0;color:var(--t2);font-size:15px}
 
-.compromisso{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.compromisso div{border-top:3px solid var(--ouro);padding-top:16px}
-.compromisso h3{margin:0 0 6px;font-size:18px}
-.compromisso p{margin:0;color:var(--tinta-2);font-size:15.5px}
+.cartao-res{background:var(--branco);border:1px solid var(--linha);border-radius:24px;padding:24px}
+.resumo{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.resumo div small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--t3)}
+.resumo div b{font-family:var(--mono);font-weight:500;font-size:30px;line-height:1.2}
+.segm{display:flex;height:8px;border-radius:99px;overflow:hidden;margin:14px 0 20px;gap:3px}
+.segm i{display:block;border-radius:99px}
+.marc{padding:14px 0;border-top:1px solid var(--linha-2)}
+.marc .l{display:flex;align-items:baseline;gap:10px}
+.marc .cat{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);display:block}
+.marc .nome{font-weight:700;flex:1}
+.marc .val{font-family:var(--mono);font-size:18px}
+.marc .val small{font-size:12px;color:var(--t3)}
+.pst{font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px}
+.pst.ideal{background:#E5F0E9;color:var(--ideal)}.pst.limite{background:#F8ECD8;color:#9A6A1E}.pst.fora{background:#F5E1DB;color:var(--fora)}
+.regua{position:relative;display:flex;gap:3px;height:6px;margin-top:10px}
+.regua i{flex:1;border-radius:99px}
+.regua b{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:#fff;border:2.5px solid var(--grafite);transform:translate(-50%,-50%)}
 
-.faq{max-width:780px;margin:0 auto}
-.faq details{background:#fff;border:1px solid var(--fio);border-radius:16px;padding:0 22px;margin-top:10px}
-.faq summary{cursor:pointer;list-style:none;padding:20px 0;font-weight:800;font-size:17px;display:flex;justify-content:space-between;gap:16px}
+.compromisso{display:grid;grid-template-columns:repeat(3,1fr)}
+.compromisso div{padding:0 26px;border-left:1px solid var(--linha)}
+.compromisso div:first-child{padding-left:0;border-left:0}
+.compromisso h3{margin-bottom:10px}
+.compromisso p{margin:0;color:var(--t2)}
+
+.faq{max-width:860px}
+.faq details{border-bottom:1px solid var(--linha)}
+.faq details:first-child{border-top:1px solid var(--linha)}
+.faq summary{cursor:pointer;list-style:none;padding:24px 0;font-family:var(--serif);font-size:22px;display:flex;justify-content:space-between;gap:16px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-size:22px;color:var(--ouro-esc);line-height:1}
-.faq details[open] summary::after{content:"–"}
-.faq details p{margin:0 0 20px;color:var(--tinta-2)}
+.faq summary::after{content:"+";font-family:var(--sans);font-weight:300;font-size:26px;color:var(--ouro-esc);line-height:1;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 24px;color:var(--t2);max-width:44em}
 
-.cta{background:linear-gradient(135deg,#2E2A24,#45392A);color:#fff;border-radius:28px;padding:56px;display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
-.cta h2{margin:0 0 8px;font-size:clamp(26px,3vw,36px);letter-spacing:-.02em}
-.cta p{margin:0;color:#D9CFBE}
+.final{background:var(--superficie);border-radius:32px;padding:64px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.final p{color:var(--t2);margin:14px 0 0}
+.final .acoes{justify-content:flex-end}
 
-footer{padding:50px 0 40px;font-size:14px;color:var(--tinta-3)}
-footer .cont{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
-footer b{color:var(--tinta);display:block;margin-bottom:6px}
-footer a{text-decoration:none}
-footer .aviso{grid-column:1/-1;border-top:1px solid var(--fio);padding-top:20px;font-size:13px}
-.link-cad{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+footer{padding:70px 0 40px}
+footer .cont{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:30px}
+footer h4{margin:0 0 14px;font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--t3)}
+footer a,footer button.lk{display:block;text-decoration:none;color:var(--t2);margin:0 0 8px;font-size:15px}
+footer .nome{font-family:var(--serif);font-size:26px}
+footer .sub{color:var(--t3);font-size:14px;margin-top:6px}
+footer .aviso{grid-column:1/-1;border-top:1px solid var(--linha);padding-top:22px;font-size:13px;color:var(--t3)}
+button.lk{background:none;border:0;padding:0;font:inherit;cursor:pointer;text-align:left}
 
-/* Modal de acesso */
-dialog{border:0;border-radius:22px;padding:0;max-width:420px;width:calc(100% - 32px);box-shadow:0 40px 80px -20px rgba(0,0,0,.4)}
-dialog::backdrop{background:rgba(30,25,15,.45);backdrop-filter:blur(3px)}
-.modal{padding:30px 28px 26px;text-align:center}
-.modal .cad{width:58px;height:58px;border-radius:50%;background:var(--ouro-claro);display:grid;place-items:center;margin:0 auto 14px}
-.modal .cad svg{width:26px;height:26px;color:var(--ouro-esc)}
-.modal h3{margin:0 0 6px;font-size:22px}
-.modal p{margin:0 0 20px;color:var(--tinta-2);font-size:15px}
+dialog{border:0;border-radius:24px;padding:0;max-width:420px;width:calc(100% - 32px);background:var(--creme);box-shadow:0 8px 40px rgba(42,43,47,.18)}
+dialog::backdrop{background:rgba(42,43,47,.35);backdrop-filter:blur(4px)}
+.modal{padding:34px 30px 28px;text-align:center;position:relative}
+.modal .cad{width:56px;height:56px;border-radius:50%;border:1px solid var(--linha);display:grid;place-items:center;margin:0 auto 16px;background:#fff}
+.modal .cad svg{width:24px;height:24px;color:var(--ouro-esc)}
+.modal h3{font-size:30px;margin-bottom:8px}
+.modal p{margin:0 0 22px;color:var(--t2);font-size:15px}
 .modal .btn{width:100%;justify-content:center}
-.modal small{display:block;margin-top:14px;color:var(--tinta-3);font-size:12.5px}
-.fechar{position:absolute;top:12px;right:14px;background:none;border:0;font-size:24px;color:var(--tinta-3);cursor:pointer}
+.modal small{display:block;margin-top:14px;color:var(--t3);font-size:12.5px}
+.fechar{position:absolute;top:12px;right:16px;background:none;border:0;font-size:26px;color:var(--t3);cursor:pointer}
 
-@media (max-width:960px){
-  nav.menu{display:none}
-  .topo .cont{justify-content:space-between}
-  .hero .cont,.sobre,.checkup{grid-template-columns:1fr}
-  .palco{height:470px;max-width:520px;margin:0 auto;width:100%}
-  .grade4{grid-template-columns:1fr 1fr}
-  .compromisso,footer .cont{grid-template-columns:1fr}
+@media (max-width:980px){
+  .menu{display:none}
+  .capsula{justify-content:space-between}
+  .hero .cont,.sobre,.checkup,.tit,.final{grid-template-columns:1fr}
+  .retrato{max-width:460px;width:100%;margin:0 auto}
+  .colunas{grid-template-columns:1fr 1fr;row-gap:36px}
+  .colunas article:nth-child(3){padding-left:0;border-left:0}
+  .compromisso{grid-template-columns:1fr;row-gap:28px}
+  .compromisso div{padding:0;border-left:0}
+  footer .cont{grid-template-columns:1fr}
+  .final .acoes{justify-content:flex-start}
 }
 @media (max-width:560px){
-  body{font-size:16px}
-  .cont{padding:0 18px}
-  .hero{padding:36px 0 60px}
-  .cadeado span{display:none}
-  .cadeado{padding:10px}
-  .marca span{display:none}
-  .palco{height:440px}
-  .laudo{left:0;width:290px;top:120px}
-  .post{width:180px}.post .img{height:150px}
-  .toast{display:none}
-  .mini{bottom:0}
-  .grade4,.fatos{grid-template-columns:1fr}
-  .janela .corpo{grid-template-columns:1fr}
-  section.sec{padding:64px 0}
-  .cta{padding:34px 24px}
+  .cont{padding:0 20px}
+  .cap-wrap{top:10px;padding:0 10px}
+  .marca b{font-size:17px}
+  .cadeado span{display:none}.cadeado{padding:11px}
+  .hero{padding:40px 0 70px}
+  .dados{grid-template-columns:1fr;row-gap:14px}
+  .dados div{padding:0;border-left:0}
+  .colunas{grid-template-columns:1fr}
+  .colunas article{padding:0!important;border-left:0!important}
+  section.sec{padding:70px 0}
+  .final{padding:36px 24px;border-radius:24px}
+  .resumo div b{font-size:24px}
 }
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<header class="topo" id="topo">
-  <div class="cont">
-    <a class="marca" href="#"><img src="monograma.png" alt=""><div><b>Dra. Jaqueline Galiza</b><span>Médica · Vale do Itajaí</span></div></a>
+<div class="cap-wrap">
+  <header class="capsula">
+    <a class="marca" href="#"><img src="monograma.png" alt=""><b>Jaqueline Galiza</b></a>
     <nav class="menu" aria-label="Seções">
-      <a href="#sobre">Sobre</a>
-      <a href="#conteudo">Conteúdo</a>
-      <a href="#checkup">Check-up</a>
-      <a href="#duvidas">Dúvidas</a>
+      <a href="#sobre">Sobre</a><a href="#conteudo">Conteúdo</a><a href="#checkup">Check-up</a><a href="#duvidas">Dúvidas</a>
     </nav>
-    <button class="cadeado" type="button" data-acesso aria-label="Acesso restrito">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Acesso</span>
+    <button class="cadeado" type="button" data-acesso aria-label="Área restrita">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Área restrita</span>
     </button>
-  </div>
-</header>
+  </header>
+</div>
 
 <main>
 <section class="hero">
   <div class="cont">
     <div>
-      <span class="rot">Médica · Balneário Camboriú e Vale do Itajaí</span>
-      <h1>Saúde explicada com clareza, para você <em>decidir melhor.</em></h1>
-      <div class="assinatura">
-        <div class="foto"><img src="monograma.png" alt=""></div>
-        <div><b>Dra. Jaqueline Galiza</b><span>Médica · CRM-SC <span data-crm>nº a preencher</span></span></div>
-      </div>
-      <p class="lead">Atendo em pronto-socorro e UBS na região e escuto todos os dias as mesmas dúvidas. Aqui e no Instagram, eu explico o que a ciência diz, com fonte, sem alarde e sem promessa.</p>
+      <span class="rot">Médica · CRM-SC <span data-crm>nº a preencher</span></span>
+      <h1>Saúde explicada com clareza, para você <em class="it">decidir melhor.</em></h1>
+      <p class="lead">Sou a Jaqueline Galiza, médica. Atendo em pronto-socorro e UBS no Vale do Itajaí e escuto todos os dias as mesmas dúvidas. Aqui e no Instagram, explico o que a ciência diz, com fonte, sem alarde e sem promessa.</p>
       <div class="acoes">
-        <a class="btn ouro" data-insta href="#" target="_blank" rel="noopener">Acompanhar no Instagram <span aria-hidden="true">→</span></a>
+        <a class="btn ouro" data-insta href="#" target="_blank" rel="noopener">Acompanhar no Instagram</a>
         <a class="btn linha" href="#checkup">Conhecer o check-up</a>
       </div>
-      <div class="selos">
-        <span><i>✓</i>Conteúdo com fonte</span>
-        <span><i>✓</i>Linguagem simples</span>
-        <span><i>✓</i>Sem promessas</span>
+      <div class="dados">
+        <div><b>Pronto-socorro e UBS</b><span>onde atendo hoje</span></div>
+        <div><b>Vale do Itajaí</b><span>Balneário Camboriú e Itajaí</span></div>
+        <div><b>Com fonte</b><span>em todo conteúdo</span></div>
       </div>
     </div>
-
-    <div class="palco" aria-hidden="true">
-      <div class="card post flutua d2">
-        <div class="img"><img src="monograma.png" alt=""><b>Dor de cabeça: quando o remédio mantém a dor</b></div>
-        <div class="rod"><span>Reels</span><span>Educação em saúde</span></div>
-      </div>
-      <div class="card laudo flutua">
-        <div class="bar-topo"><i></i><i></i><i></i>&nbsp;Check-up de saúde</div>
-        <h4>Marina Exemplo</h4>
-        <div class="sub">Feminino · 42 anos · 1,64 m</div>
-        <span class="chip">3 metas</span>
-        <div class="nota">NOTA DE SAÚDE</div>
-        <div class="trilho"><b>78</b></div>
-        <div class="linha-ind" style="margin-top:20px"><span>Coração</span><div class="t"><i style="width:82%;background:var(--bom)"></i></div><b>82</b></div>
-        <div class="linha-ind"><span>Fígado</span><div class="t"><i style="width:95%;background:var(--otimo)"></i></div><b>95</b></div>
-        <div class="linha-ind"><span>Metabolismo</span><div class="t"><i style="width:74%;background:var(--atencao)"></i></div><b>74</b></div>
-        <div class="linha-ind"><span>Sono</span><div class="t"><i style="width:68%;background:var(--atencao)"></i></div><b>68</b></div>
-        <div class="linha-ind"><span>Movimento</span><div class="t"><i style="width:64%;background:var(--atencao)"></i></div><b>64</b></div>
-      </div>
-      <div class="card toast flutua d3">
-        <div class="ic">✓</div>
-        <div><b>Meta da semana cumprida</b><span>150 min de caminhada</span></div>
-      </div>
-      <div class="card mini flutua d2">
-        <div class="ic"><img src="monograma.png" alt=""></div>
-        <div><b>Revisado com fonte</b><span>Ministério da Saúde · OMS</span></div>
+    <div class="retrato">
+      <div class="mono"><img src="monograma.png" alt=""></div>
+      <span class="leg">Espaço para a foto da Dra.</span>
+      <div class="vidro" aria-label="Exemplo de plano do check-up">
+        <span class="rot">Exemplo · próximos passos</span>
+        <div class="passo"><svg viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="2"/><path d="M10 21l2-6-3-3 2-5 4 3h3M9 12l-3 2"/></svg><div><small>Movimento</small><b>150 min de caminhada por semana</b></div><i>›</i></div>
+        <div class="passo"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><div><small>Sono</small><b>Mesmo horário para deitar e acordar</b></div><i>›</i></div>
+        <div class="passo"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg><div><small>Exame</small><b>Repetir o colesterol em 6 meses</b></div><i>›</i></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sec branco" id="sobre">
+<section class="sec" id="sobre">
   <div class="cont sobre">
-    <div class="retrato"><img src="monograma.png" alt=""><small>Espaço para a foto da Dra. Jaqueline</small></div>
     <div>
       <span class="rot">Sobre mim</span>
-      <div class="titulo-sec" style="margin-bottom:18px"><h2>Medicina com propósito, do plantão para a sua rotina.</h2></div>
-      <p>Sou médica e comecei a minha trajetória atendendo em pronto-socorro e em UBS aqui na região. É ali que eu vejo, de perto, como uma informação clara faz diferença na hora de cuidar da saúde.</p>
-      <p>Por isso eu produzo conteúdo: para explicar o que as pessoas mais perguntam, com base em fontes confiáveis e numa linguagem que dá para entender. Cada post tem um objetivo: fazer você parar, pensar e decidir melhor.</p>
-      <div class="fatos">
-        <div><b>Médica</b><span>CRM-SC <span data-crm>nº a preencher</span></span></div>
-        <div><b>Pronto-socorro e UBS</b><span>Atuação atual</span></div>
-        <div><b>Vale do Itajaí</b><span>Balneário Camboriú e Itajaí</span></div>
+      <div class="ficha" style="margin-top:28px">
+        <div><span>Formação</span><b>Médica</b></div>
+        <div><span>Registro</span><b>CRM-SC <span data-crm>nº a preencher</span></b></div>
+        <div><span>Atuação</span><b>Pronto-socorro e UBS</b></div>
+        <div><span>Região</span><b>Vale do Itajaí (SC)</b></div>
       </div>
+    </div>
+    <div>
+      <h2 style="margin-bottom:28px">Medicina com propósito, do plantão para a sua rotina.</h2>
+      <p>Comecei a minha trajetória atendendo em pronto-socorro e em UBS aqui na região. É ali que eu vejo, de perto, como uma informação clara muda a forma de cuidar da saúde.</p>
+      <p>Por isso produzo conteúdo: para explicar o que as pessoas mais perguntam, com base em fontes confiáveis e numa linguagem que dá para entender. Cada post tem um objetivo: fazer você parar, pensar e decidir melhor.</p>
+      <div class="assin">Jaqueline Galiza</div>
     </div>
   </div>
 </section>
 
 <section class="sec" id="conteudo">
   <div class="cont">
-    <div class="titulo-sec">
-      <span class="rot">O que você encontra aqui</span>
-      <h2>Conteúdo que ajuda a entender, não a assustar.</h2>
-      <p>Quatro assuntos guiam tudo o que eu publico.</p>
-    </div>
-    <div class="grade4">
-      <article class="pilar"><div class="ic" style="background:#E3F4EC">🩺</div><h3>Saúde sem mito</h3><p>O que a ciência diz sobre as dúvidas mais comuns, com a fonte de cada informação.</p></article>
-      <article class="pilar"><div class="ic" style="background:#E6F0FB">🧭</div><h3>Onde procurar ajuda</h3><p>Pronto-socorro, UBS ou 192? Como usar bem o sistema de saúde da região.</p></article>
-      <article class="pilar"><div class="ic" style="background:#FFF1E2">🌿</div><h3>Prevenção no dia a dia</h3><p>Sono, alimentação, movimento e os sinais do corpo que merecem atenção.</p></article>
-      <article class="pilar"><div class="ic" style="background:var(--ouro-claro)">📖</div><h3>Bastidores da medicina</h3><p>A rotina real de uma médica em início de carreira, sem expor nenhum paciente.</p></article>
+    <div class="tit"><div><span class="rot">O que você encontra aqui</span><h2>Conteúdo que ajuda a entender, não a assustar.</h2></div><p>Quatro assuntos guiam tudo o que eu publico. Toda afirmação tem fonte; sem fonte, a informação não sai.</p></div>
+    <div class="colunas">
+      <article><span class="n">01</span><h3>Saúde sem mito</h3><p>O que a ciência diz sobre as dúvidas mais comuns, com a fonte de cada informação.</p></article>
+      <article><span class="n">02</span><h3>Onde procurar ajuda</h3><p>Pronto-socorro, UBS ou 192? Como usar bem o sistema de saúde da região.</p></article>
+      <article><span class="n">03</span><h3>Prevenção no dia a dia</h3><p>Sono, alimentação, movimento e os sinais do corpo que merecem atenção.</p></article>
+      <article><span class="n">04</span><h3>Bastidores da medicina</h3><p>A rotina real de uma médica em início de carreira, sem expor nenhum paciente.</p></article>
     </div>
   </div>
 </section>
 
-<section class="sec branco" id="checkup">
+<section class="sec" id="checkup">
   <div class="cont checkup">
     <div>
-      <span class="embreve">● Em breve</span>
-      <div class="titulo-sec" style="margin:14px 0 0"><h2>Um check-up que você entende de verdade.</h2>
-      <p>Exames, medidas e hábitos reunidos num laudo visual, com cores, símbolos e um plano de metas para os próximos meses.</p></div>
-      <ul>
-        <li><i style="background:var(--otimo)">1</i><div><b>Tudo num lugar só.</b> Exames de sangue, pressão, composição corporal, sono e humor.</div></li>
-        <li><i style="background:var(--bom)">2</i><div><b>Cores que explicam.</b> Cada resultado mostra onde você está e quanto mudou desde o último check-up.</div></li>
-        <li><i style="background:var(--atencao)">3</i><div><b>Um plano possível.</b> As três mudanças com mais efeito para você agora, em ordem de prioridade.</div></li>
-      </ul>
+      <span class="selo-breve">Em breve</span>
+      <h2 style="margin:20px 0 16px">Um check-up que você entende de verdade.</h2>
+      <p style="color:var(--t2);font-size:17.5px;margin:0">Exames, medidas e hábitos reunidos num laudo visual, com a evolução desde o último check-up e um plano possível para os próximos meses.</p>
+      <div class="etapas">
+        <div><span>01</span><div><b>Antes da consulta</b><p>Questionário curto sobre sono, humor, alimentação e movimento, e os exames de sangue.</p></div></div>
+        <div><span>02</span><div><b>Na consulta</b><p>Pressão, composição corporal, força e conversa sobre a sua história.</p></div></div>
+        <div><span>03</span><div><b>O seu laudo</b><p>Cada resultado com cor e explicação, e as três mudanças com mais efeito para você agora.</p></div></div>
+      </div>
       <a class="btn linha" data-insta href="#" target="_blank" rel="noopener">Quero saber quando abrir</a>
     </div>
-    <div class="janela" aria-hidden="true">
-      <div class="barra"><i></i><i></i><i></i></div>
-      <div class="corpo">
-        <div class="ind"><span>Colesterol LDL</span><b style="background:var(--atencao)">132</b></div>
-        <div class="ind"><span>Pressão arterial</span><b style="background:var(--otimo)">118/76</b></div>
-        <div class="ind"><span>Açúcar (HbA1c)</span><b style="background:var(--bom)">5,4</b></div>
-        <div class="ind"><span>Função dos rins</span><b style="background:var(--otimo)">104</b></div>
-        <div class="ind"><span>Vitamina D</span><b style="background:var(--normal)">24</b></div>
-        <div class="ind"><span>Triglicerídeos</span><b style="background:var(--bom)">96</b></div>
-        <div class="ind"><span>Circunf. abdominal</span><b style="background:var(--atencao)">84</b></div>
-        <div class="ind"><span>Fígado (FIB-4)</span><b style="background:var(--otimo)">0,82</b></div>
-        <div class="leg"><span style="background:var(--ruim)">Ruim</span><span style="background:var(--atencao)">Atenção</span><span style="background:var(--normal)">Normal</span><span style="background:var(--bom)">Bom</span><span style="background:var(--otimo)">Ótimo</span></div>
+    <div class="cartao-res" aria-label="Exemplo de resultado com dados fictícios">
+      <span class="rot" style="color:var(--t3)">Exemplo com dados fictícios</span>
+      <div class="resumo" style="margin-top:14px">
+        <div><small>Total</small><b>34</b></div>
+        <div><small>Ideais</small><b style="color:var(--ideal)">24</b></div>
+        <div><small>Atenção</small><b style="color:var(--limite)">8</b></div>
+        <div><small>Fora</small><b style="color:var(--fora)">2</b></div>
       </div>
+      <div class="segm"><i style="flex:24;background:var(--ideal)"></i><i style="flex:8;background:var(--limite)"></i><i style="flex:2;background:var(--fora)"></i></div>
+      <div class="marc"><span class="cat">Coração</span><div class="l"><span class="nome">Colesterol LDL</span><span class="pst limite">Atenção</span><span class="val">132 <small>mg/dL</small></span></div>
+        <div class="regua"><i style="background:var(--ideal)"></i><i style="background:var(--limite)"></i><i style="background:var(--fora)"></i><b style="left:46%"></b></div></div>
+      <div class="marc"><span class="cat">Metabolismo</span><div class="l"><span class="nome">Hemoglobina glicada</span><span class="pst ideal">Ideal</span><span class="val">5,4 <small>%</small></span></div>
+        <div class="regua"><i style="background:var(--ideal)"></i><i style="background:var(--limite)"></i><i style="background:var(--fora)"></i><b style="left:22%"></b></div></div>
+      <div class="marc"><span class="cat">Rins</span><div class="l"><span class="nome">Função dos rins</span><span class="pst ideal">Ideal</span><span class="val">104 <small>mL/min</small></span></div>
+        <div class="regua"><i style="background:var(--fora)"></i><i style="background:var(--limite)"></i><i style="background:var(--ideal)"></i><b style="left:86%"></b></div></div>
     </div>
   </div>
 </section>
 
 <section class="sec">
   <div class="cont">
-    <div class="titulo-sec centro">
-      <span class="rot">Meu compromisso</span>
-      <h2>Informação responsável, sempre.</h2>
-    </div>
+    <div class="tit"><div><span class="rot">Meu compromisso</span><h2>Informação responsável, sempre.</h2></div><p>Educação em saúde não substitui consulta. Mas pode ajudar você a chegar nela com as perguntas certas.</p></div>
     <div class="compromisso">
-      <div><h3>Fonte em tudo</h3><p>Toda afirmação de saúde tem uma fonte confiável. Sem fonte, a informação não sai.</p></div>
+      <div><h3>Fonte em tudo</h3><p>Toda afirmação de saúde tem uma fonte confiável e rastreável.</p></div>
       <div><h3>Sem sensacionalismo</h3><p>Nada de medo, promessa de resultado ou fórmula milagrosa.</p></div>
       <div><h3>Privacidade</h3><p>Nenhum paciente, caso ou situação identificável aparece no meu conteúdo.</p></div>
     </div>
   </div>
 </section>
 
-<section class="sec branco" id="duvidas">
+<section class="sec" id="duvidas">
   <div class="cont">
-    <div class="titulo-sec centro"><span class="rot">Dúvidas frequentes</span><h2>Perguntas que eu sempre recebo</h2></div>
+    <div class="tit"><div><span class="rot">Dúvidas frequentes</span><h2>Perguntas que eu sempre recebo.</h2></div></div>
     <div class="faq">
       <details><summary>Você atende em consultório?</summary><p>Ainda não. Hoje eu atendo em pronto-socorro e em UBS na região. Quando eu abrir atendimento próprio, aviso primeiro no Instagram.</p></details>
       <details><summary>Posso tirar uma dúvida sobre o meu caso pelo Direct?</summary><p>Não faço orientação individual por mensagem. Cada caso precisa de uma consulta, com história e exame. Procure a sua UBS ou o seu médico de confiança.</p></details>
@@ -359,11 +323,11 @@ dialog::backdrop{background:rgba(30,25,15,.45);backdrop-filter:blur(3px)}
   </div>
 </section>
 
-<section class="sec">
+<section style="padding:20px 0 40px">
   <div class="cont">
-    <div class="cta">
+    <div class="final">
       <div><h2>Vamos conversar sobre saúde?</h2><p>Novos conteúdos toda semana no Instagram.</p></div>
-      <a class="btn ouro" data-insta href="#" target="_blank" rel="noopener">Seguir no Instagram <span aria-hidden="true">→</span></a>
+      <div class="acoes"><a class="btn ouro" data-insta href="#" target="_blank" rel="noopener">Seguir no Instagram</a></div>
     </div>
   </div>
 </section>
@@ -371,44 +335,42 @@ dialog::backdrop{background:rgba(30,25,15,.45);backdrop-filter:blur(3px)}
 
 <footer>
   <div class="cont">
-    <div><b>Dra. Jaqueline Galiza</b>Médica · CRM-SC <span data-crm>nº a preencher</span><br>Balneário Camboriú, Itajaí e Vale do Itajaí (SC)</div>
-    <div><b>Navegue</b><a href="#sobre">Sobre</a><br><a href="#conteudo">Conteúdo</a><br><a href="#checkup">Check-up</a><br><a href="#duvidas">Dúvidas</a></div>
-    <div><b>Equipe</b><button class="link-cad" type="button" data-acesso>🔒 Acesso restrito</button></div>
+    <div><div class="nome">Jaqueline Galiza</div><div class="sub">Médica · CRM-SC <span data-crm>nº a preencher</span><br>Balneário Camboriú, Itajaí e Vale do Itajaí (SC)</div></div>
+    <div><h4>Navegue</h4><a href="#sobre">Sobre</a><a href="#conteudo">Conteúdo</a><a href="#checkup">Check-up</a><a href="#duvidas">Dúvidas</a></div>
+    <div><h4>Contato</h4><a data-insta href="#" target="_blank" rel="noopener">Instagram</a><button class="lk" type="button" data-acesso>Área restrita</button></div>
     <div class="aviso">Conteúdo informativo de educação em saúde. Não substitui consulta médica. Em emergência, ligue 192. Este site não usa cookies de rastreamento nem coleta dados pessoais.</div>
   </div>
 </footer>
 
 <dialog id="acesso" aria-labelledby="t-acesso">
-  <div class="modal" style="position:relative">
+  <div class="modal">
     <button class="fechar" type="button" data-fechar aria-label="Fechar">×</button>
-    <div class="cad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+    <div class="cad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
     <h3 id="t-acesso">Área restrita</h3>
-    <p>Acesso exclusivo da Dra. Jaqueline e da equipe ao sistema MEDORA OS.</p>
-    <a class="btn ouro" id="entrar" href="#" target="_blank" rel="noopener">Entrar no sistema <span aria-hidden="true">→</span></a>
-    <small>O login é feito com a conta autorizada. Quem não tem convite não consegue abrir.</small>
+    <p>Acesso da Dra. Jaqueline e da equipe ao sistema MEDORA OS.</p>
+    <a class="btn ouro" id="entrar" href="#" target="_blank" rel="noopener">Entrar no sistema</a>
+    <small>O login é feito com a conta autorizada. Sem convite, não abre.</small>
   </div>
 </dialog>
 
 <script>
 /* Configuração: preencher quando tiver os dados */
 const CONFIG = {
-  instagram: "",                 // ex.: "https://instagram.com/dra.jaquelinegaliza"
-  crm: "",                       // ex.: "12345"
+  instagram: "",   // ex.: "https://instagram.com/dra.jaquelinegaliza"
+  crm: "",         // ex.: "12345"
   sistema: "https://claude.ai/artifact/GRE25oeEoY6ufxVydSLbmJ"
 };
 if (CONFIG.crm) document.querySelectorAll("[data-crm]").forEach(e => e.textContent = "nº " + CONFIG.crm);
 document.querySelectorAll("[data-insta]").forEach(a => {
-  if (CONFIG.instagram) a.href = CONFIG.instagram;
-  else { a.removeAttribute("target"); a.addEventListener("click", e => { e.preventDefault(); alertaInsta(a); }); }
+  if (CONFIG.instagram) { a.href = CONFIG.instagram; return; }
+  a.removeAttribute("target");
+  a.addEventListener("click", e => { e.preventDefault(); const t = a.textContent; a.textContent = "Instagram em breve"; setTimeout(() => a.textContent = t, 1800); });
 });
-function alertaInsta(a){ a.dataset.t = a.dataset.t || a.innerHTML; a.textContent = "Instagram em breve"; setTimeout(() => a.innerHTML = a.dataset.t, 1800); }
 document.getElementById("entrar").href = CONFIG.sistema;
 const dlg = document.getElementById("acesso");
 document.querySelectorAll("[data-acesso]").forEach(b => b.addEventListener("click", () => dlg.showModal()));
 dlg.querySelector("[data-fechar]").addEventListener("click", () => dlg.close());
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
-const topo = document.getElementById("topo");
-addEventListener("scroll", () => topo.classList.toggle("rolou", scrollY > 8), { passive: true });
 </script>
 </body>
 </html>

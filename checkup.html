@@ -96,6 +96,15 @@ a.ext{color:var(--ouro-esc);font-weight:800}
 .legenda span{color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:4px}
 .orgaos{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:12px;text-align:left;margin:10px auto 0;max-width:240px}
 .orgaos i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.resumo{margin:10px auto 4px;max-width:260px;text-align:left}
+.rs-n{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.rs-n small{display:block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
+.rs-n b{font-size:24px;font-weight:800;line-height:1.1}
+.segm{display:flex;gap:3px;height:8px;margin:8px 0 4px}
+.segm i{border-radius:99px}
+.rs-t{font-size:11.5px;color:var(--suave);text-align:center}
+.fortes{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.fortes span{background:#E3F4EC;color:#17734F;border-radius:99px;padding:4px 11px;font-weight:800;font-size:13px}
 .vazio-bloco{font-size:12.5px;color:var(--suave);padding:6px 4px}
 
 .p2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
@@ -179,6 +188,8 @@ a.ext{color:var(--ouro-esc);font-weight:800}
   .p2{grid-template-columns:1fr 1fr 1fr}.p3{grid-template-columns:1fr 1fr}.p4{grid-template-columns:1fr 1.15fr}
   .folha{zoom:.74;padding:10px 14px}
   .ind .txt{display:none}
+  .achados{display:grid;grid-template-columns:1fr 1fr;column-gap:8px}
+  .folha:last-of-type{page-break-after:auto}
   .rodape-l{zoom:.8}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
@@ -426,6 +437,14 @@ function corpoSVG(R) {
 }
 const legenda = `<div class="legenda"><span class="s-ruim">Ruim</span><span class="s-atencao">Atenção</span><span class="s-normal">Normal</span><span class="s-bom">Bom</span><span class="s-otimo">Ótimo</span></div>`;
 
+function resumoContagem(R) {
+  const sts = IND.map(i => R.S[i.id]).filter(Boolean);
+  if (!sts.length) return "";
+  const c = k => sts.filter(s => k.includes(s)).length;
+  const g = [["Ideais", c(["otimo","bom"]), "#22B07D"], ["Normais", c(["normal"]), "#3E4A57"], ["Atenção", c(["atencao"]), "#F28C28"], ["Fora", c(["ruim"]), "#E5484D"]];
+  return `<div class="resumo"><div class="rs-n">${g.map(([n, v, cor]) => `<div><small>${n}</small><b style="color:${cor}">${v}</b></div>`).join("")}</div>
+    <div class="segm">${g.filter(x => x[1]).map(([, v, cor]) => `<i style="flex:${v};background:${cor}"></i>`).join("")}</div><div class="rs-t">${sts.length} indicadores avaliados</div></div>`;
+}
 function pagina1(D, R, A) {
   const bloco = ([a, titulo]) => {
     const linhas = IND.filter(i => i.area === a && !i.vida).map(i => linhaInd(i, R, A)).join("");
@@ -437,6 +456,7 @@ function pagina1(D, R, A) {
     <div>${bloco(PAG1[0])}${bloco(PAG1[1])}</div>
     <div class="centro"><h1>Indicadores de Saúde</h1>
       <div class="pac">${esc(D.nome || "Paciente")}<span>${R.P.sexo === "M" ? "Masculino" : "Feminino"}${R.P.idade ? ` · ${R.P.idade} anos` : ""}${alt ? ` · ${fmt(alt / 100, 2)} m` : ""}${D.data ? ` · ${dataBR(D.data)}` : ""}</span></div>
+      ${resumoContagem(R)}
       ${corpoSVG(R)}
       <div class="orgaos">${orgao("Mente","Mente")}${orgao("Pulmões","Movimento")}${orgao("Coração","Coração")}${orgao("Fígado","Fígado")}${orgao("Rins","Rins")}${orgao("Metabolismo","Metabolismo")}</div>
       ${legenda}</div>
@@ -529,13 +549,15 @@ function pagina4(D, R, A) {
     const v = R.V[i.id]; const txt = i.texto ? "" : `: ${typeof v === "string" ? v : fmt(v, i.d ?? 1)}${i.u ? " " + i.u : ""}`;
     return `<div style="border-left-color:${COR[R.S[i.id]]};color:${R.S[i.id] === "ruim" ? "#C2353A" : "#B5620F"}">${i.nome}${txt}</div>`;
   });
+  const fortes = IND.filter(i => R.S[i.id] === "otimo").slice(0, 8).map(i => `<span>✓ ${i.nome.replace(/ \(.*\)$/, "")}</span>`);
   const metas = [1, 2, 3].map(n => ({ t: D[`meta${n}_t`], d: D[`meta${n}_d`] })).filter(m => m.t);
   const coresM = ["var(--otimo)", "var(--bom)", "var(--atencao)"];
   const assin = `<div class="assina"><div class="selo-m"><img src="monograma.png" alt=""></div><div><span>${esc(CONFIG.cidade)}${D.data ? ", " + dataExtenso(D.data) : ""}</span><b>${esc(CONFIG.medica)}</b><span>Médica · CRM-SC ${CONFIG.crm ? "nº " + esc(CONFIG.crm) : "nº a preencher"}</span><span>Assinatura digital ICP-Brasil${D.proximo ? ` · Próximo check-up: ${esc(D.proximo)}` : ""}</span></div></div>`;
   const nota = R.nota;
   return `<section class="folha">${topo(4, R.P, D)}<div class="p4">
     <div><h1 style="text-align:left">Perfil de Saúde</h1>
-      <h3 style="color:var(--suave);font-size:17px">${achados.length ? `${achados.length} ponto${achados.length > 1 ? "s" : ""} de atenção` : "Nenhum ponto de atenção"}</h3>
+      ${fortes.length ? `<h3 style="font-size:17px;margin-top:6px">Pontos fortes</h3><div class="fortes">${fortes.join("")}</div>` : ""}
+      <h3 style="color:var(--suave);font-size:17px;margin-top:18px">${achados.length ? `${achados.length} ponto${achados.length > 1 ? "s" : ""} de atenção` : "Nenhum ponto de atenção"}</h3>
       <div class="achados">${achados.join("")}</div>
       ${metas.length ? `<div class="plano"><h3>Seu plano para os próximos meses</h3>${metas.map((m, k) => `<div class="meta"><span class="n" style="background:${coresM[k]}">${k + 1}</span><div><b>${esc(m.t)}</b><span>${esc(m.d || "")}</span></div></div>`).join("")}</div>` : ""}
       ${prevencao(D)}
