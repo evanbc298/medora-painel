@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="Gerador de laudo de check-up preventivo: formulário de medidas, exames e questionários à esquerda e laudo de 4 páginas com semáforo de cores à direita. Pode ler exames com IA e sugerir metas.">
 <title>Gerador de laudo · MEDORA OS</title>
 <link rel="icon" href="monograma.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,6 +35,23 @@ button,input,select,textarea{font:inherit;color:inherit}
 .b.ouro{background:linear-gradient(135deg,#D4B45A,#B8952F);border-color:transparent;color:#fff;box-shadow:0 8px 18px -10px rgba(154,123,42,.8)}
 .aviso-teste{background:#FFF4E5;color:#8A4B00;text-align:center;font-size:13px;font-weight:700;padding:7px 12px;border-bottom:1px solid #F7D9B0}
 .alternar{display:none}
+[hidden]{display:none!important}
+.ia-b{border-color:#E4D3A1;background:#FFF9E8}
+.campo input.ia,.campo select.ia,.linha2 input.ia,textarea.ia{background:#FFF3CF!important;border-color:#E2C063!important}
+.ia-aviso{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#FFF3CF;border:1px solid #E2C063;font-size:13px;font-weight:700;color:#7A5B12}
+.ia-aviso[hidden]{display:none}
+dialog.ia{border:0;border-radius:22px;padding:0;width:min(560px,calc(100% - 28px));background:#FFFDF9;box-shadow:0 10px 40px rgba(42,43,47,.25)}
+dialog.ia::backdrop{background:rgba(42,43,47,.35)}
+.ia-c{padding:24px 24px 20px;display:flex;flex-direction:column;gap:12px}
+.ia-c h3{margin:0;font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:26px}
+.ia-c p{margin:0;color:var(--t2);font-size:14px}
+.ia-c .priv{font-size:12.5px;color:#8A4B00;background:#FFF4E5;border-radius:10px;padding:8px 10px}
+.ia-c .zona{border:1.5px dashed var(--fio);border-radius:14px;padding:14px;text-align:center;font-size:14px;font-weight:700;cursor:pointer;background:#fff}
+.ia-c .zona input{display:none}
+.ia-c .arqs{font-size:12.5px;color:var(--t3)}
+.ia-c .linha{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;align-items:center}
+.ia-c .status{font-size:13px;color:var(--ouro-esc);font-weight:800;margin-right:auto}
+.ia-c label.chk{font-size:13.5px;font-weight:700;display:flex;gap:8px;align-items:center}
 
 /* ---------- Layout ---------- */
 .grade{display:grid;grid-template-columns:430px minmax(0,1fr);min-height:calc(100vh - 90px)}
@@ -196,12 +214,15 @@ a.ext{color:var(--ouro-esc);font-weight:800}
 </style>
 </head>
 <body>
-<div class="aviso-teste">Modo de teste: use dados fictícios. Nada do que você digita sai deste aparelho nem fica salvo.</div>
+<div class="aviso-teste" id="aviso-teste">Modo de teste: use dados fictícios. Nada do que você digita sai deste aparelho nem fica salvo.</div>
 <header class="app-topo">
   <img src="monograma.png" alt="">
   <div class="t"><b>Gerador de laudo</b><span>Check-up de saúde · MEDORA OS</span></div>
   <div class="acoes">
     <button class="b alternar" type="button" id="alternar">Ver laudo</button>
+    <a class="b" href="index.html" style="color:inherit">← Painel</a>
+    <button class="b ia-b" type="button" id="ia-ler" hidden>✦ Ler exames com IA</button>
+    <button class="b ia-b" type="button" id="ia-plano" hidden>✦ Sugerir plano com IA</button>
     <button class="b" type="button" id="exemplo">Preencher exemplo</button>
     <button class="b" type="button" id="limpar">Limpar</button>
     <button class="b ouro" type="button" id="imprimir">Salvar PDF</button>
@@ -209,9 +230,27 @@ a.ext{color:var(--ouro-esc);font-weight:800}
 </header>
 
 <div class="grade">
-  <form class="form" id="form" autocomplete="off" onsubmit="return false"></form>
+  <div class="form" id="form-wrap"><p class="ia-aviso" id="ia-aviso" hidden></p><form id="form" autocomplete="off" onsubmit="return false"></form></div>
   <div class="previa"><div id="laudo"></div></div>
 </div>
+
+<dialog class="ia" id="dlg-ler" aria-labelledby="t-ler"><div class="ia-c">
+  <h3 id="t-ler">Ler exames com IA</h3>
+  <p>Envie fotos ou prints do resultado do laboratório (até várias páginas), ou cole o texto do PDF. A IA preenche os campos e destaca em amarelo o que preencheu. Confira cada valor.</p>
+  <p class="priv">Teste com dados fictícios ou com os seus próprios exames. As imagens e o texto são enviados ao Claude pela sua conta. Paciente real só com consentimento e no sistema seguro.</p>
+  <label class="zona" id="zona">📄 Toque para escolher fotos ou prints<input type="file" id="ia-arq" accept="image/jpeg,image/png,image/webp" multiple></label>
+  <div class="arqs" id="ia-arqs">Nenhum arquivo escolhido.</div>
+  <textarea id="ia-texto" rows="4" placeholder="Ou cole aqui o texto do laudo do laboratório (abra o PDF, selecione tudo e copie)."></textarea>
+  <label class="chk"><input type="checkbox" id="ia-ant"> São exames do check-up anterior (preencher a coluna "Anterior")</label>
+  <div class="linha"><span class="status" id="ia-st"></span><button class="b" type="button" data-fecha>Cancelar</button><button class="b ouro" type="button" id="ia-ler-ok">Ler exames</button></div>
+</div></dialog>
+<dialog class="ia" id="dlg-plano" aria-labelledby="t-plano"><div class="ia-c">
+  <h3 id="t-plano">Sugerir plano com IA</h3>
+  <p>A IA lê os resultados que estão no formulário (sem o nome do paciente) e escreve um rascunho das 3 metas e das recomendações, em linguagem simples. Você revisa e ajusta antes de gerar o laudo.</p>
+  <p class="priv">É um rascunho de apoio: a IA não diagnostica nem prescreve. A decisão e a assinatura são suas.</p>
+  <label class="chk"><input type="checkbox" id="ia-subst" checked> Substituir as metas e recomendações que já estão preenchidas</label>
+  <div class="linha"><span class="status" id="ia-st2"></span><button class="b" type="button" data-fecha>Cancelar</button><button class="b ouro" type="button" id="ia-plano-ok">Sugerir</button></div>
+</div></dialog>
 
 <script>
 "use strict";
@@ -609,9 +648,126 @@ function preencher(obj) {
 form.addEventListener("input", render);
 form.addEventListener("change", render);
 document.getElementById("exemplo").onclick = () => preencher(EXEMPLO);
-document.getElementById("limpar").onclick = () => { form.reset(); render(); };
-document.getElementById("imprimir").onclick = () => { document.body.classList.add("ver-laudo"); setTimeout(() => window.print(), 50); };
+document.getElementById("limpar").onclick = () => { form.reset(); document.querySelectorAll(".ia").forEach(e => e.classList.remove("ia")); iaAviso.hidden = true; render(); };
+let baixar = null;
+(async () => { if (window.claude && typeof window.claude.use === "function") { try { baixar = await window.claude.use("downloads"); } catch { baixar = null; } } })();
+async function laudoArquivo() {
+  let logo = "monograma.png";
+  try { const bl = await (await fetch("monograma.png")).blob(); logo = await new Promise(ok => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.readAsDataURL(bl); }); } catch {}
+  const estilos = [...document.querySelectorAll("style")].map(e => e.outerHTML).join("\n");
+  const fonte = document.querySelector('link[rel="stylesheet"][href*="fonts.googleapis"]');
+  const nome = (form.elements.nome.value || "paciente").replace(/[^\p{L}\p{N} ]/gu, "").trim().replace(/\s+/g, "-").toLowerCase() || "paciente";
+  const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Laudo de check-up</title>${fonte ? fonte.outerHTML : ""}${estilos}<style>body{background:#fff}.dica-pdf{font:600 14px system-ui;padding:12px 16px;background:#FFF3CF;text-align:center}@media print{.dica-pdf{display:none}}</style></head><body class="so-laudo ver-laudo"><p class="dica-pdf">Para salvar em PDF: Ctrl+P (ou Imprimir) → Salvar como PDF · paisagem.</p><div class="previa"><div id="laudo">${document.getElementById("laudo").innerHTML.split('src="monograma.png"').join(`src="${logo}"`)}</div></div><script>setTimeout(function(){try{print()}catch(e){}},600)<\/script></body></html>`;
+  return { filename: `laudo-${nome}.html`, data: html };
+}
+document.getElementById("imprimir").onclick = async () => {
+  if (baixar) {
+    try { await baixar.save(await laudoArquivo()); iaAviso.hidden = false; iaAviso.textContent = "Laudo baixado. Abra o arquivo: ele já abre a janela de imprimir. Escolha Salvar como PDF, em paisagem."; }
+    catch (e) { if (!e || e.code !== "dismissed") { iaAviso.hidden = false; iaAviso.textContent = "Não deu para baixar aqui. Abra o gerador fora do painel para salvar o PDF."; } }
+    return;
+  }
+  document.body.classList.add("ver-laudo"); setTimeout(() => window.print(), 50);
+};
 document.getElementById("alternar").onclick = e => { const v = document.body.classList.toggle("ver-laudo"); e.currentTarget.textContent = v ? "Editar dados" : "Ver laudo"; scrollTo(0, 0); };
+
+/* ---------- IA (só dentro do Claude) ---------- */
+let sample = null, iaImagens = false;
+const iaAviso = document.getElementById("ia-aviso");
+function marcarIA(el) { el.classList.add("ia"); el.addEventListener("input", () => el.classList.remove("ia"), { once: true }); }
+const ERROS_IA = {
+  not_granted: "A IA não foi autorizada nesta página.", sampling_disabled: "A IA não está disponível para esta conta.",
+  rate_limited: "Muitos pedidos seguidos. Espere um pouco e tente de novo.", session_expired: "Sua sessão expirou. Entre de novo no Claude.",
+  image_rejected: "Uma das imagens não pôde ser lida. Tente outra foto ou um print.", refused: "A IA recusou este pedido.",
+  invalid_json: "A IA respondeu num formato inesperado. Tente de novo.", empty_completion: "A IA não respondeu. Tente de novo."
+};
+const msgErro = e => ERROS_IA[e && e.code] || "Não deu certo agora. Tente de novo em instantes.";
+(async () => {
+  if (!window.claude || typeof window.claude.use !== "function") return;
+  try { sample = await window.claude.use("sample"); } catch { sample = null; }
+  if (!sample) return;
+  try { const lim = await sample.limits(); iaImagens = !!lim.images; } catch { iaImagens = false; }
+  document.getElementById("ia-ler").hidden = false;
+  document.getElementById("ia-plano").hidden = false;
+  document.getElementById("aviso-teste").textContent = "Modo de teste: use dados fictícios ou os seus próprios exames. Nada fica salvo. Só os botões de IA enviam dados ao Claude, e só quando você clica.";
+  if (!iaImagens) { document.getElementById("zona").hidden = true; document.getElementById("ia-arqs").hidden = true; }
+})();
+document.querySelectorAll("dialog.ia [data-fecha]").forEach(b => b.onclick = () => b.closest("dialog").close());
+document.getElementById("ia-ler").onclick = () => { document.getElementById("ia-st").textContent = ""; document.getElementById("dlg-ler").showModal(); };
+document.getElementById("ia-plano").onclick = () => { document.getElementById("ia-st2").textContent = ""; document.getElementById("dlg-plano").showModal(); };
+const arq = document.getElementById("ia-arq");
+arq.onchange = () => { const n = arq.files.length; document.getElementById("ia-arqs").textContent = n ? `${n} arquivo${n > 1 ? "s" : ""}: ${[...arq.files].map(f => f.name).join(", ")}` : "Nenhum arquivo escolhido."; };
+
+const CAMPOS_LAB = SECOES.filter(s => s.id === "lab" || s.id === "med").flatMap(s => s.campos).filter(c => !c.tipo);
+document.getElementById("ia-ler-ok").onclick = async () => {
+  const st = document.getElementById("ia-st"), btn = document.getElementById("ia-ler-ok");
+  const texto = document.getElementById("ia-texto").value.trim();
+  const imgs = iaImagens ? [...arq.files] : [];
+  if (!texto && !imgs.length) { st.textContent = "Escolha uma imagem ou cole o texto."; return; }
+  const lista = CAMPOS_LAB.map(c => `- ${c.id}: ${c.r} (${c.u || ""})`).join("\n");
+  const prompt = `Você ajuda uma médica a transcrever um resultado de exames de laboratório para um formulário. ` +
+    `Leia ${imgs.length ? "as imagens anexadas" : ""}${imgs.length && texto ? " e " : ""}${texto ? "o texto abaixo" : ""} e extraia SOMENTE os valores que aparecem de fato. Nunca invente nem estime.\n\n` +
+    `Campos do formulário (id: nome (unidade esperada)):\n${lista}\n\n` +
+    `Regras:\n- Converta para a unidade esperada. Plaquetas em mil/mm³ (ex.: 245.000/mm³ vira 245). Hemoglobina glicada em %. Vitamina D é a 25-OH.\n` +
+    `- Se o laboratório usar outra unidade que você não consiga converter com segurança, não preencha e explique em "duvidas".\n` +
+    `- Use ponto como separador decimal nos números.\n- Ignore valores de referência; só o resultado do paciente.\n` +
+    `- Se houver data de coleta, devolva em "data" no formato AAAA-MM-DD.\n\n` +
+    `Responda só com JSON neste formato: {"valores": {"ldl": 132, "hdl": 58}, "data": "2026-12-02", "duvidas": ["texto curto"], "outros": ["exames encontrados que não estão na lista, com valor"]}` +
+    (texto ? `\n\nTexto do laudo:\n"""\n${texto.slice(0, 60000)}\n"""` : "");
+  btn.disabled = true; st.textContent = "Lendo os exames… pode levar até um minuto.";
+  try {
+    const r = await sample.json(prompt, { images: imgs.length ? imgs : undefined, modelTier: "default", cache: false });
+    const ant = document.getElementById("ia-ant").checked;
+    let n = 0;
+    for (const [k, v] of Object.entries((r && r.valores) || {})) {
+      if (!CAMPOS_LAB.some(c => c.id === k)) continue;
+      const valor = Number(v); if (!isFinite(valor)) continue;
+      const el = form.elements[ant ? k + "_ant" : k]; if (!el) continue;
+      el.value = String(valor).replace(".", ","); marcarIA(el); n++;
+    }
+    if (r && typeof r.data === "string" && /^\d{4}-\d{2}-\d{2}$/.test(r.data)) { const el = form.elements[ant ? "data_ant" : "data"]; el.value = r.data; marcarIA(el); }
+    render();
+    const duv = Array.isArray(r && r.duvidas) ? r.duvidas.filter(Boolean) : [];
+    const out = Array.isArray(r && r.outros) ? r.outros.filter(Boolean) : [];
+    iaAviso.hidden = false;
+    iaAviso.textContent = `IA preencheu ${n} campo${n === 1 ? "" : "s"} (em amarelo). Confira cada um.` + (duv.length ? ` Dúvidas: ${duv.join("; ")}.` : "") + (out.length ? ` Também encontrou: ${out.join("; ")}.` : "");
+    document.querySelectorAll("details.sec").forEach(d => { if (d.querySelector(".ia")) d.open = true; });
+    document.getElementById("dlg-ler").close();
+  } catch (e) { st.textContent = msgErro(e); }
+  finally { btn.disabled = false; }
+};
+
+document.getElementById("ia-plano-ok").onclick = async () => {
+  const st = document.getElementById("ia-st2"), btn = document.getElementById("ia-plano-ok");
+  const D = ler(), R = calcular(D, "");
+  const linhas = IND.filter(i => R.S[i.id]).map(i => `${i.nome}: ${typeof R.V[i.id] === "number" ? fmt(R.V[i.id], i.d ?? 1) : (R.V[i.id] ?? D[i.id] ?? "")} ${i.u || ""} → ${ROT[R.S[i.id]]}`).join("\n");
+  if (!linhas) { st.textContent = "Preencha os resultados antes."; return; }
+  const extra = [R.P.idade ? `Idade: ${R.P.idade}` : "", `Sexo: ${R.P.sexo === "M" ? "masculino" : "feminino"}`, D.rcv ? `Risco cardiovascular em 10 anos (PREVENT): ${D.rcv}%` : "", R.fr ? `FINDRISC: ${R.fr.pontos} pontos (cerca de ${R.fr.risco}% em 10 anos)` : ""].filter(Boolean).join("\n");
+  const prompt = `Você ajuda uma médica generalista brasileira a escrever o rascunho do plano de um laudo de check-up preventivo entregue ao paciente. Ela vai revisar tudo.\n\n` +
+    `Dados do paciente:\n${extra}\n\nResultados (valor → classificação):\n${linhas}\n\n` +
+    `Escreva:\n1) Exatamente 3 metas para os próximos 6 meses, em ordem de prioridade (o que mais muda a saúde desta pessoa agora). Cada meta: "t" com 2 a 4 palavras e "d" com uma ação concreta e mensurável em até 120 caracteres.\n` +
+    `2) De 3 a 5 recomendações curtas (até 140 caracteres cada), ligadas aos resultados.\n\n` +
+    `Regras: português do Brasil, linguagem simples, tom acolhedor e direto, falando com o paciente ("você"). Não faça diagnóstico, não cite nem sugira remédios, suplementos ou doses, não prometa resultados, não use alarmismo. Quando algo exigir avaliação, diga "vamos conversar sobre isso na consulta" ou "repetir o exame". Baseie-se em recomendações reconhecidas (OMS, Ministério da Saúde, SBC, SBD).\n\n` +
+    `Responda só com JSON: {"metas": [{"t": "...", "d": "..."}, {"t": "...", "d": "..."}, {"t": "...", "d": "..."}], "recs": ["...", "..."]}`;
+  btn.disabled = true; st.textContent = "Escrevendo o rascunho…";
+  try {
+    const r = await sample.json(prompt, { modelTier: "default", cache: false });
+    const subst = document.getElementById("ia-subst").checked;
+    (Array.isArray(r && r.metas) ? r.metas : []).slice(0, 3).forEach((m, k) => {
+      const et = form.elements[`meta${k + 1}_t`], ed = form.elements[`meta${k + 1}_d`];
+      if (subst || !et.value) { et.value = String(m.t || "").slice(0, 60); marcarIA(et); }
+      if (subst || !ed.value) { ed.value = String(m.d || "").slice(0, 200); marcarIA(ed); }
+    });
+    const recs = (Array.isArray(r && r.recs) ? r.recs : []).map(x => String(x).replace(/\n/g, " ").slice(0, 220)).filter(Boolean);
+    const ta = form.elements.recs;
+    if (recs.length && (subst || !ta.value.trim())) { ta.value = recs.join("\n"); marcarIA(ta); }
+    render();
+    const sec = [...document.querySelectorAll("details.sec")].pop(); sec.open = true;
+    iaAviso.hidden = false; iaAviso.textContent = "IA escreveu um rascunho das metas e recomendações (em amarelo). Revise e ajuste com a sua voz antes de salvar o PDF.";
+    document.getElementById("dlg-plano").close();
+    sec.scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (e) { st.textContent = msgErro(e); }
+  finally { btn.disabled = false; }
+};
 preencher(EXEMPLO);
 </script>
 </body>
