@@ -196,7 +196,18 @@ a.ext{color:var(--ouro-esc);font-weight:800}
   .p1,.p3,.p4{grid-template-columns:1fr}
   .folha{padding:18px 14px 22px}
 }
-@media (max-width:640px){ .p2{grid-template-columns:1fr} .app-topo .t span{display:none} .b{padding:7px 12px;font-size:13px} }
+@media (max-width:640px){
+  .p2{grid-template-columns:1fr}
+  .app-topo{flex-wrap:wrap;gap:8px 10px;padding:10px 12px}
+  .app-topo .t span{display:none}
+  .app-topo .t b{white-space:nowrap}
+  .app-topo .acoes{margin:0;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .app-topo .acoes::-webkit-scrollbar{display:none}
+  .app-topo .acoes .b{flex:none;padding:8px 13px;font-size:13px;min-height:40px}
+  .app-topo .acoes #imprimir{order:-2}.app-topo .acoes #alternar{order:-3}
+  .topo-l .pag{white-space:nowrap;font-size:11px}
+  .aviso-teste{font-size:12px;padding:6px 12px}
+}
 @media print{
   @page{size:A4 landscape;margin:8mm}
   body{background:#fff}
