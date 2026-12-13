@@ -7,6 +7,9 @@
 <meta name="claude:search" content="Gerador de laudo de check-up preventivo: formulário de medidas, exames e questionários à esquerda e laudo de 4 páginas com semáforo de cores à direita. Pode ler exames com IA e sugerir metas.">
 <title>Gerador de laudo · MEDORA OS</title>
 <link rel="icon" href="monograma.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-icone.png">
+<meta name="theme-color" content="#FBF7EF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&display=swap">
@@ -36,6 +39,12 @@ button,input,select,textarea{font:inherit;color:inherit}
 .aviso-teste{background:#FFF4E5;color:#8A4B00;text-align:center;font-size:13px;font-weight:700;padding:7px 12px;border-bottom:1px solid #F7D9B0}
 .alternar{display:none}
 [hidden]{display:none!important}
+.anam{margin:0 0 12px;border:1.5px solid #E2C063;background:#FFFDF6;border-radius:14px;padding:12px 14px;font-size:13.5px}
+.anam h4{margin:0 0 6px;font-size:15px}
+.anam dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px}
+.anam dt{font-weight:800;color:var(--suave)}
+.anam dd{margin:0}
+.anam .alerta{background:#FDECEC;color:#8E1F23;border-radius:10px;padding:8px 10px;margin:0 0 8px;font-weight:800}
 .ia-b{border-color:#E4D3A1;background:#FFF9E8}
 .campo input.ia,.campo select.ia,.linha2 input.ia,textarea.ia{background:#FFF3CF!important;border-color:#E2C063!important}
 .ia-aviso{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#FFF3CF;border:1px solid #E2C063;font-size:13px;font-weight:700;color:#7A5B12}
@@ -119,6 +128,11 @@ a.ext{color:var(--ouro-esc);font-weight:800}
 .rs-n div{background:var(--tint);border-radius:10px;padding:7px 4px 6px;text-align:center}
 .rs-n b{display:block;font-size:22px;font-weight:900;line-height:1}
 .rs-n small{display:block;margin-top:3px;font-size:11px;font-weight:700;color:var(--tinta)}
+.idbio{margin:10px auto 6px;max-width:330px;border:1.5px solid var(--c);border-radius:14px;padding:10px 12px;display:grid;gap:4px;text-align:left;background:#fff}
+.idbio small{display:block;font-size:11px;font-weight:800;color:var(--suave)}
+.idbio b{font-size:26px;font-weight:900;color:var(--c);line-height:1.1;margin-right:8px}
+.idbio span{font-size:13px;font-weight:700}
+.idbio p{margin:0;font-size:11px;color:var(--suave);line-height:1.35}
 .segm{display:flex;gap:2px;height:10px;margin:9px 0 5px;border-radius:99px;overflow:hidden}
 .segm i{display:block}
 .rs-t{font-size:12px;color:var(--suave);text-align:center}
@@ -219,6 +233,10 @@ a.ext{color:var(--ouro-esc);font-weight:800}
   .p2{grid-template-columns:1fr 1fr 1fr}.p3{grid-template-columns:1fr 1fr}.p4{grid-template-columns:1fr 1.15fr}
   .folha{zoom:.74;padding:10px 14px}
   .ind .txt{display:none}
+  .p1 .ind{padding:4px 9px;margin-top:4px}
+  .p1 .bloco{padding:6px 8px 8px}.p1 .bloco + .bloco{margin-top:8px}.p1 .bloco h2{padding:2px 0 4px}
+  .p1 .corpo{max-width:190px}
+  .p1 .idbio p{display:none}
   .achados{display:grid;grid-template-columns:1fr 1fr;column-gap:8px}
   .folha:last-of-type{page-break-after:auto}
   .rodape-l{zoom:.8}
@@ -236,6 +254,7 @@ a.ext{color:var(--ouro-esc);font-weight:800}
     <a class="b" href="index.html" style="color:inherit">← Painel</a>
     <button class="b ia-b" type="button" id="ia-ler" hidden>✦ Ler exames com IA</button>
     <button class="b ia-b" type="button" id="ia-plano" hidden>✦ Sugerir plano com IA</button>
+    <label class="b" id="imp-rot" style="color:inherit">Importar anamnese<input type="file" id="imp-arq" accept="application/json,.json" hidden></label>
     <button class="b" type="button" id="exemplo">Preencher exemplo</button>
     <button class="b" type="button" id="limpar">Limpar</button>
     <button class="b ouro" type="button" id="imprimir">Salvar PDF</button>
@@ -243,7 +262,7 @@ a.ext{color:var(--ouro-esc);font-weight:800}
 </header>
 
 <div class="grade">
-  <div class="form" id="form-wrap"><p class="ia-aviso" id="ia-aviso" hidden></p><form id="form" autocomplete="off" onsubmit="return false"></form></div>
+  <div class="form" id="form-wrap"><p class="ia-aviso" id="ia-aviso" hidden></p><div class="anam" id="anam" hidden></div><form id="form" autocomplete="off" onsubmit="return false"></form></div>
   <div class="previa"><div id="laudo"></div></div>
 </div>
 
@@ -298,7 +317,10 @@ const SECOES = [
     { id: "ct", r: "Colesterol total", u: "mg/dL" }, { id: "ldl", r: "LDL", u: "mg/dL" }, { id: "hdl", r: "HDL", u: "mg/dL" }, { id: "tg", r: "Triglicerídeos", u: "mg/dL" }, { id: "lpa", r: "Lipoproteína(a)", u: "mg/dL · uma vez na vida" },
     { id: "tsh", r: "TSH", u: "mUI/L" }, { id: "vitd", r: "Vitamina D (25-OH)", u: "ng/mL" }, { id: "b12", r: "Vitamina B12", u: "pg/mL" }, { id: "ferritina", r: "Ferritina", u: "ng/mL" },
     { id: "tgo", r: "TGO (AST)", u: "U/L" }, { id: "tgp", r: "TGP (ALT)", u: "U/L" }, { id: "ggt", r: "GGT", u: "U/L" }, { id: "plaq", r: "Plaquetas", u: "mil/mm³ · ex.: 250" },
-    { id: "creat", r: "Creatinina", u: "mg/dL" }, { id: "rac", r: "Albumina/creatinina na urina", u: "mg/g · RAC" }
+    { id: "creat", r: "Creatinina", u: "mg/dL" }, { id: "rac", r: "Albumina/creatinina na urina", u: "mg/g · RAC" },
+    { id: "insulina", r: "Insulina de jejum", u: "µUI/mL · opcional" }, { id: "pcr", r: "PCR ultrassensível", u: "mg/L" }, { id: "acurico", r: "Ácido úrico", u: "mg/dL" },
+    { id: "hb", r: "Hemoglobina", u: "g/dL" }, { id: "leuco", r: "Leucócitos", u: "/mm³ · ex.: 6500" }, { id: "linfo", r: "Linfócitos", u: "% do total" },
+    { id: "vcm", r: "VCM", u: "fL" }, { id: "rdw", r: "RDW", u: "%" }, { id: "albumina", r: "Albumina", u: "g/dL" }, { id: "fa", r: "Fosfatase alcalina", u: "U/L" }
   ]},
   { id: "q", nome: "Questionários", ant: true, dica: "Some os pontos de cada questionário e digite o total.", campos: [
     { id: "phq9", r: "PHQ-9 (humor)", u: "0 a 27" }, { id: "gad7", r: "GAD-7 (ansiedade)", u: "0 a 21" },
@@ -340,6 +362,11 @@ const IND = [
   { id: "vitd", area: "Metabolismo", nome: "Vitamina D", u: "ng/mL", st: v => faixa(v, [[12,"ruim"],[20,"atencao"],[30,"normal"],[100,"bom"],[Infinity,"atencao"]]), txt: "Importante para ossos e músculos." },
   { id: "b12", area: "Metabolismo", nome: "Vitamina B12", u: "pg/mL", st: v => faixa(v, [[200,"ruim"],[300,"atencao"],[400,"normal"],[Infinity,"bom"]]), txt: "Essencial para cérebro, nervos e sangue." },
   { id: "ferritina", area: "Metabolismo", nome: "Ferritina", u: "ng/mL", st: (v,P) => P.sexo === "M" ? faixa(v, [[15,"ruim"],[30,"atencao"],[300,"bom"],[500,"atencao"],[Infinity,"ruim"]]) : faixa(v, [[15,"ruim"],[30,"atencao"],[150,"bom"],[300,"atencao"],[Infinity,"ruim"]]), txt: "Reserva de ferro do corpo." },
+  { id: "rca", area: "Metabolismo", nome: "Cintura / altura", u: "", calc: true, d: 2, st: v => faixa(v, [[0.4,"atencao"],[0.5,"bom"],[0.6,"atencao"],[Infinity,"ruim"]]), txt: "Meta simples: cintura menor que a metade da altura." },
+  { id: "tyg", area: "Metabolismo", nome: "Resistência à insulina (TyG)", u: "", calc: true, d: 2, st: v => faixa(v, [[8.5,"bom"],[9.0,"atencao"],[Infinity,"ruim"]]), txt: "Calculado com triglicerídeos e glicemia, sem exame extra." },
+  { id: "homa", area: "Metabolismo", nome: "HOMA-IR", u: "", calc: true, d: 1, st: v => faixa(v, [[2.7,"bom"],[4,"atencao"],[Infinity,"ruim"]]), txt: "Glicemia × insulina: mostra se o corpo precisa de muita insulina." },
+  { id: "acurico", area: "Metabolismo", nome: "Ácido úrico", u: "mg/dL", st: (v,P) => faixa(v, P.sexo === "M" ? [[7,"bom"],[9,"atencao"],[Infinity,"ruim"]] : [[6,"bom"],[8,"atencao"],[Infinity,"ruim"]]), txt: "Alto, aumenta o risco de gota, pedra nos rins e pressão alta." },
+  { id: "hb", area: "Metabolismo", nome: "Hemoglobina", u: "g/dL", st: (v,P) => P.sexo === "M" ? faixa(v, [[11,"ruim"],[13,"atencao"],[17.5,"bom"],[Infinity,"atencao"]]) : faixa(v, [[10,"ruim"],[12,"atencao"],[16,"bom"],[Infinity,"atencao"]]), txt: "Baixa, indica anemia." },
   // Fígado
   { id: "tgo", area: "Fígado", nome: "TGO (AST)", u: "U/L", st: v => faixa(v, [[36,"bom"],[71,"atencao"],[Infinity,"ruim"]]) },
   { id: "tgp", area: "Fígado", nome: "TGP (ALT)", u: "U/L", st: v => faixa(v, [[36,"bom"],[71,"atencao"],[Infinity,"ruim"]]) },
@@ -354,6 +381,7 @@ const IND = [
   { id: "lpa", area: "Coração", nome: "Lipoproteína(a)", u: "mg/dL", d: 0, st: v => faixa(v, [[50,"bom"],[Infinity,"atencao"]]), txt: "Herdada dos pais. Basta medir uma vez na vida." },
   { id: "hdl", area: "Coração", nome: "Colesterol bom (HDL)", u: "mg/dL", st: (v,P) => P.sexo === "M" ? faixa(v, [[40,"ruim"],[60,"bom"],[Infinity,"otimo"]]) : faixa(v, [[40,"ruim"],[50,"atencao"],[60,"bom"],[Infinity,"otimo"]]) },
   { id: "tg", area: "Coração", nome: "Triglicerídeos", u: "mg/dL", st: v => faixa(v, [[100,"otimo"],[150,"bom"],[200,"atencao"],[Infinity,"ruim"]]), txt: "Gordura circulando no sangue." },
+  { id: "pcr", area: "Coração", nome: "Inflamação (PCR-us)", u: "mg/L", st: v => faixa(v, [[1,"otimo"],[3,"normal"],[Infinity,"atencao"]]), txt: "Inflamação silenciosa nos vasos. Acima de 10, repetir depois de uma infecção." },
   { id: "cthdl", area: "Coração", nome: "Colesterol total / HDL", u: "", calc: true, st: v => faixa(v, [[3.5,"otimo"],[4.5,"bom"],[5.1,"atencao"],[Infinity,"ruim"]]) },
   // Rins
   { id: "tfg", area: "Rins", nome: "Função dos rins (TFG)", u: "mL/min/1,73m²", calc: true, d: 0, st: v => faixa(v, [[45,"ruim"],[60,"atencao"],[90,"bom"],[Infinity,"otimo"]]), txt: "Calculada pela creatinina, idade e sexo (CKD-EPI 2021)." },
@@ -373,7 +401,7 @@ const IND = [
   { id: "tabaco", area: "Álcool e cigarro", vida: true, nome: "Cigarro", texto: true }
 ];
 const AREAS = ["Mente","Alimentação","Movimento","Fígado","Coração","Metabolismo","Rins","Sono","Álcool e cigarro"];
-const PAG1 = [["Metabolismo","Metabolismo"],["Fígado","Fígado"],["Coração","Coração e vasos"],["Rins","Rins"]];
+const PAG1 = [["Metabolismo","Metabolismo"],["Rins","Rins"],["Coração","Coração e vasos"],["Fígado","Fígado"]];
 
 /* ---------- Cálculos ---------- */
 function ckdepi(cr, idade, sexo) {
@@ -390,6 +418,16 @@ function findrisc(P, imc, cintura) {
   s += P.f_fam === "1" ? 5 : P.f_fam === "2" ? 3 : 0;
   const risco = s < 7 ? 1 : s < 12 ? 4 : s < 15 ? 17 : s < 21 ? 33 : 50;
   return { pontos: s, risco };
+}
+/* Idade biológica estimada: PhenoAge (Levine et al., Aging 2018). Unidades convertidas do padrão brasileiro. */
+function phenoage(x) {
+  const req = ["alb","cr","glu","pcr","linfo","vcm","rdw","fa","leuco","idade"];
+  if (req.some(k => x[k] == null || !(x[k] > 0))) return null;
+  const xb = -19.9067 - 0.0336 * (x.alb * 10) + 0.0095 * (x.cr * 88.4) + 0.1953 * (x.glu / 18.016) + 0.0954 * Math.log(x.pcr / 10)
+    - 0.0120 * x.linfo + 0.0268 * x.vcm + 0.3306 * x.rdw + 0.00188 * x.fa + 0.0554 * (x.leuco > 300 ? x.leuco / 1000 : x.leuco) + 0.0804 * x.idade;
+  const M = 1 - Math.exp(-1.51714 * Math.exp(xb) / 0.0076927);
+  const r = 141.50225 + Math.log(-0.00553 * Math.log(1 - M)) / 0.090165;
+  return isFinite(r) ? r : null;
 }
 function paStatus(s, d) {
   if (s == null || d == null) return null;
@@ -410,6 +448,11 @@ function calcular(D, sufixo) {
   V.cthdl = ct && hdl ? ct / hdl : null;
   V.naohdl = ct && hdl ? ct - hdl : null;
   V.tfg = ckdepi(g("creat"), P.idade, P.sexo);
+  const cint = g("cintura"), glic = g("glicemia"), tg = g("tg"), ins = g("insulina");
+  V.rca = cint && alt ? cint / alt : null;
+  V.tyg = tg && glic ? Math.log(tg * glic / 2) : null;
+  V.homa = glic && ins ? glic * ins / 405 : null;
+  V.fenoidade = phenoage({ alb: g("albumina"), cr: g("creat"), glu: glic, pcr: g("pcr"), linfo: g("linfo"), vcm: g("vcm"), rdw: g("rdw"), fa: g("fa"), leuco: g("leuco"), idade: P.idade });
   const pas = g("pas"), pad = g("pad");
   V.pa = pas != null && pad != null ? `${pas}/${pad}` : null;
   const S = {};
@@ -498,6 +541,13 @@ function resumoContagem(R) {
   return `<div class="resumo"><div class="rs-n">${g.map(([n, v, cor]) => `<div style="--tint:${cor}${v ? "1A" : "0D"}"><b style="color:${v ? cor : "#B8C0C8"}">${v}</b><small>${n}</small></div>`).join("")}</div>
     <div class="segm">${g.filter(x => x[1]).map(([, v, cor]) => `<i style="flex:${v};background:${cor}"></i>`).join("")}</div><div class="rs-t"><b>${ok} de ${sts.length}</b> indicadores dentro do esperado</div></div>`;
 }
+function idadeBio(R) {
+  const b = R.V.fenoidade, id = R.P.idade;
+  if (b == null || !id) return "";
+  const d = Math.round(b - id), st = d <= -3 ? "otimo" : d <= 0 ? "bom" : d <= 3 ? "atencao" : "ruim";
+  const frase = d < 0 ? `${-d} ${-d === 1 ? "ano" : "anos"} a menos que a sua idade` : d > 0 ? `${d} ${d === 1 ? "ano" : "anos"} a mais que a sua idade` : "igual à sua idade";
+  return `<div class="idbio" style="--c:${COR[st]}"><div><small>Idade biológica estimada</small><b>${Math.round(b)} anos</b><span>${frase}</span></div><p>Estimativa calculada com 9 exames de sangue (PhenoAge). Não é diagnóstico: mostra a direção em que o corpo está indo.</p></div>`;
+}
 function pagina1(D, R, A) {
   const bloco = ([a, titulo]) => {
     const linhas = IND.filter(i => i.area === a && !i.vida).map(i => linhaInd(i, R, A)).join("");
@@ -510,6 +560,7 @@ function pagina1(D, R, A) {
     <div class="centro"><h1>Indicadores de Saúde</h1>
       <div class="pac">${esc(D.nome || "Paciente")}<span>${R.P.sexo === "M" ? "Masculino" : "Feminino"}${R.P.idade ? ` · ${R.P.idade} anos` : ""}${alt ? ` · ${fmt(alt / 100, 2)} m` : ""}${D.data ? ` · ${dataBR(D.data)}` : ""}</span></div>
       ${resumoContagem(R)}
+      ${idadeBio(R)}
       ${corpoSVG(R)}
       <div class="orgaos">${orgao("Mente","Mente")}${orgao("Pulmões","Movimento")}${orgao("Coração","Coração")}${orgao("Fígado","Fígado")}${orgao("Rins","Rins")}${orgao("Metabolismo","Metabolismo")}</div>
       ${legenda}</div>
@@ -647,6 +698,7 @@ const EXEMPLO = {
   glicemia: "92", glicemia_ant: "96", hba1c: "5,4", hba1c_ant: "5,5", ct: "196", ct_ant: "205", ldl: "132", ldl_ant: "138", hdl: "58", hdl_ant: "55", tg: "96", tg_ant: "110", lpa: "22", rac: "8", srt: "8,5", srt_ant: "7",
   tsh: "1,9", tsh_ant: "2,1", vitd: "24", vitd_ant: "19", b12: "420", b12_ant: "390", ferritina: "62", ferritina_ant: "58", tgo: "22", tgo_ant: "24", tgp: "28", tgp_ant: "31", ggt: "19", ggt_ant: "22", plaq: "245", plaq_ant: "250", creat: "0,72", creat_ant: "0,74",
   phq9: "4", phq9_ant: "6", gad7: "5", gad7_ant: "7", isi: "9", isi_ant: "11", stopbang: "1", stopbang_ant: "1", auditc: "2", auditc_ant: "3", alim: "72", alim_ant: "64", aerob: "120", aerob_ant: "60", forca: "0", forca_ant: "0",
+  insulina: "7,8", pcr: "1,4", pcr_ant: "2,2", acurico: "4,6", hb: "13,4", leuco: "6200", linfo: "32", vcm: "89", rdw: "12,8", albumina: "4,4", fa: "68",
   tabaco: "nao", f_ativ: "nao", f_veg: "sim", f_antihip: "nao", f_glic: "nao", f_fam: "2", rcv: "2,1", rcv_ant: "2,6", v_vacinas: "pend", v_mama: "ok", v_colo: "ok", v_intestino: "na", v_dentista: "ok",
   meta1_t: "Mais movimento", meta1_d: "Chegar a 150 min de caminhada e incluir 2 treinos de força por semana.",
   meta2_t: "Sono mais regular", meta2_d: "Mesmo horário para deitar e acordar, 7 dias por semana.",
@@ -662,7 +714,7 @@ function preencher(obj) {
 form.addEventListener("input", render);
 form.addEventListener("change", render);
 document.getElementById("exemplo").onclick = () => preencher(EXEMPLO);
-document.getElementById("limpar").onclick = () => { form.reset(); document.querySelectorAll(".ia").forEach(e => e.classList.remove("ia")); iaAviso.hidden = true; render(); };
+document.getElementById("limpar").onclick = () => { form.reset(); document.querySelectorAll(".ia").forEach(e => e.classList.remove("ia")); iaAviso.hidden = true; anamBox.hidden = true; render(); };
 let baixar = null;
 (async () => { if (window.claude && typeof window.claude.use === "function") { try { baixar = await window.claude.use("downloads"); } catch { baixar = null; } } })();
 async function laudoArquivo() {
@@ -782,7 +834,35 @@ document.getElementById("ia-plano-ok").onclick = async () => {
   } catch (e) { st.textContent = msgErro(e); }
   finally { btn.disabled = false; }
 };
+
+/* ---------- Importar anamnese (arquivo gerado por anamnese.html) ---------- */
+const anamBox = document.getElementById("anam");
+document.getElementById("imp-arq").onchange = async ev => {
+  const f = ev.target.files[0]; ev.target.value = "";
+  if (!f) return;
+  let pk;
+  try { pk = JSON.parse(await f.text()); } catch { pk = null; }
+  if (!pk || pk.tipo !== "anamnese-medora" || typeof pk.campos !== "object") { iaAviso.hidden = false; iaAviso.textContent = "Este arquivo não é uma anamnese do MEDORA."; return; }
+  form.reset(); document.querySelectorAll(".ia").forEach(e => e.classList.remove("ia"));
+  let n = 0;
+  for (const [k, v] of Object.entries(pk.campos)) {
+    const el = form.elements[k]; if (!el || v == null) continue;
+    el.value = typeof v === "number" ? String(v).replace(".", ",") : String(v); marcarIA(el); n++;
+  }
+  const x = pk.extra || {}, L = a => Array.isArray(a) ? a.filter(Boolean).join("; ") : (a || "");
+  const sono = x.sono || {}, mu = x.mulher;
+  const linhas = [["Objetivos", L(x.objetivos)], ["Queixa", x.queixa], ["Preocupação", x.preocupa], ["Profissão", x.profissao], ["Doenças", L(x.doencas)], ["Remédios", x.medicamentos], ["Alergias", x.alergias], ["Cirurgias", x.cirurgias], ["Família", L(x.familia)], ["Ultraprocessados", x.ultraprocessados],
+    ["Sono", [sono.horas && sono.horas + " h/noite", sono.ronco === "sim" && "ronca alto", sono.pausa_respiratoria === "sim" && "pausas na respiração", sono.sonolencia === "sim" && "sonolência diurna"].filter(Boolean).join(", ")],
+    ["Mulher", mu ? [mu.dum && "DUM " + mu.dum, mu.menopausa === "sim" && "menopausa", mu.hormonio === "sim" && "usa hormônio", mu.gestacoes].filter(Boolean).join(", ") : ""], ["Observações", x.observacoes]].filter(l => l[1]);
+  anamBox.innerHTML = `${x.alerta_ideacao ? `<p class="alerta">⚠ Respondeu positivo à pergunta 9 do PHQ-9 (pensamentos de se ferir). Avaliar com prioridade.</p>` : ""}<h4>Anamnese recebida</h4><dl>${linhas.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>`;
+  anamBox.hidden = false;
+  render();
+  iaAviso.hidden = false; iaAviso.textContent = `Anamnese importada: ${n} campos preenchidos (em amarelo). Faltam as medidas da consulta e os exames.`;
+  document.getElementById("form-wrap").scrollTo?.(0, 0);
+};
 preencher(EXEMPLO);
+
+if ("serviceWorker" in navigator && location.protocol === "https:" && !/claude/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 </body>
 </html>
